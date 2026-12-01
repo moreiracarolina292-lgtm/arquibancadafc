@@ -1,0 +1,6880 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Arquibancada FC | Loja de Camisas</title>
+
+<style>
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+:root {
+    --v: #d4202c;
+    --p: #141414;
+    --c: #f4f2ee;
+    --b: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    color: var(--p);
+    background: var(--c);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    transition: .25s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--v);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   FAIXA SUPERIOR ANIMADA
+========================================= */
+
+.aviso {
+    background: var(--v);
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 9px 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.aviso div {
+    display: inline-block;
+    animation: marq 28s linear infinite;
+}
+
+.aviso span {
+    margin: 0 28px;
+}
+
+@keyframes marq {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 5%;
+    background: var(--b);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 14px #0001;
+}
+
+.logo {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 28px;
+    font-style: italic;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--v);
+}
+
+.busca {
+    flex: 1;
+    max-width: 560px;
+}
+
+.busca input {
+    width: 100%;
+    padding: 13px 18px;
+    border: 2px solid #e4e1db;
+    border-radius: 40px;
+    background: var(--c);
+    outline: 0;
+}
+
+.busca input:focus {
+    border-color: var(--v);
+}
+
+.hbtn {
+    background: var(--p);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 40px;
+    white-space: nowrap;
+}
+
+.hbtn:hover {
+    background: var(--v);
+}
+
+/* =========================================
+   MENU DE NAVEGAÇÃO
+========================================= */
+
+nav {
+    display: flex;
+    gap: 6px;
+    padding: 10px 5%;
+    overflow-x: auto;
+    background: var(--b);
+    border-top: 1px solid #eee;
+}
+
+nav button {
+    background: transparent;
+    padding: 10px 18px;
+    border-radius: 40px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+nav button:hover {
+    background: var(--c);
+}
+
+nav button.on {
+    background: var(--v);
+    color: #fff;
+}
+
+/* =========================================
+   APRESENTAÇÃO PRINCIPAL EM 3D
+========================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: 60px 6% 40px;
+    min-height: 640px;
+
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+
+    align-items: center;
+    gap: 20px;
+
+    background:
+        radial-gradient(
+            circle at 70% 40%,
+            var(--glow, #d4202c55),
+            transparent 55%
+        ),
+        #121212;
+
+    transition: background 1s;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #ffffff08 0 60px,
+        transparent 60px 120px
+    );
+
+    pointer-events: none;
+}
+
+.hero h1 {
+    position: relative;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(46px, 7vw, 96px);
+    line-height: .95;
+    text-transform: uppercase;
+    animation: sobe .9s both;
+}
+
+.hero p {
+    position: relative;
+    max-width: 460px;
+    margin: 20px 0 28px;
+    line-height: 1.7;
+    color: #ddd;
+    animation: sobe .9s .15s both;
+}
+
+.cta {
+    position: relative;
+    background: var(--v);
+    color: #fff;
+    padding: 17px 30px;
+    border-radius: 6px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px #d4202c66;
+    animation: sobe .9s .3s both;
+}
+
+.cta:hover {
+    transform: translateY(-3px);
+}
+
+@keyframes sobe {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+}
+
+/* PALCO TRIDIMENSIONAL */
+
+.palco {
+    position: relative;
+    height: 520px;
+    perspective: 1400px;
+}
+
+.stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .2s;
+}
+
+.stage .it {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    opacity: .55;
+    filter: blur(1px);
+}
+
+.stage .it.c {
+    width: 380px;
+    opacity: 1;
+    filter: none;
+    z-index: 3;
+}
+
+.stage .it.e {
+    transform:
+        translate(-120%, -50%)
+        rotateY(28deg)
+        rotateZ(-8deg);
+}
+
+.stage .it.d {
+    transform:
+        translate(20%, -50%)
+        rotateY(-28deg)
+        rotateZ(8deg);
+}
+
+.stage .it.c {
+    transform:
+        translate(-50%, -52%)
+        translateZ(120px);
+}
+
+.it {
+    animation:
+        flut 4s ease-in-out infinite,
+        entra .7s both;
+}
+
+.it.d {
+    animation-delay: -1.5s, 0s;
+}
+
+.it.c {
+    animation-delay: -.7s, 0s;
+}
+
+@keyframes flut {
+    50% {
+        margin-top: -18px;
+    }
+}
+
+@keyframes entra {
+    from {
+        opacity: 0;
+    }
+}
+
+.tag {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    background: #ffffff18;
+    border: 1px solid #ffffff33;
+    padding: 9px 20px;
+    border-radius: 40px;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+}
+
+.shirt {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 28px 24px #0008);
+}
+
+.shine {
+    fill: #fff;
+    opacity: .28;
+    animation: brilho 3.6s ease-in-out infinite;
+}
+
+@keyframes brilho {
+    from {
+        transform: translateX(-120px) skewX(-20deg);
+    }
+
+    60%, to {
+        transform: translateX(340px) skewX(-20deg);
+    }
+}
+
+/* =========================================
+   BENEFÍCIOS DA LOJA
+========================================= */
+
+.beneficios {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 5%;
+    background: var(--b);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* =========================================
+   CATÁLOGO DE PRODUTOS
+========================================= */
+
+main {
+    padding: 50px 5%;
+}
+
+main h2 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 40px;
+    text-transform: uppercase;
+}
+
+.sub {
+    color: #666;
+    margin: 6px 0 26px;
+}
+
+.shop {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 28px;
+}
+
+/* =========================================
+   FILTROS LATERAIS
+========================================= */
+
+.filtros {
+    background: var(--b);
+    padding: 20px;
+    border-radius: 12px;
+    align-self: start;
+    position: sticky;
+    top: 130px;
+}
+
+.filtros h3 {
+    margin-bottom: 12px;
+}
+
+.filtros label {
+    display: block;
+    margin: 14px 0 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.limpar {
+    margin-top: 18px;
+    width: 100%;
+    padding: 11px;
+    background: var(--c);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.res {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.res select {
+    width: auto;
+}
+
+/* =========================================
+   CARDS DAS CAMISAS
+========================================= */
+
+#grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+.card {
+    background: var(--b);
+    border-radius: 14px;
+    overflow: hidden;
+    animation: entra .5s both;
+    transition: box-shadow .3s;
+}
+
+.card:hover {
+    box-shadow: 0 18px 40px #0002;
+}
+
+.photo {
+    position: relative;
+    padding: 26px 30px 14px;
+    background: linear-gradient(160deg, #f7f5f1, #e7e3dc);
+    perspective: 700px;
+    overflow: hidden;
+}
+
+.photo .shirt {
+    transition: transform .2s;
+    filter: drop-shadow(0 14px 12px #0004);
+}
+
+.card .shine {
+    animation-play-state: paused;
+}
+
+.card:hover .shine {
+    animation-play-state: running;
+}
+
+/* FOTOGRAFIAS DOS PRODUTOS */
+
+.pf {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 14px;
+    background: #f5f3ef;
+    transition: transform .2s;
+}
+
+/* BOTÃO EDITAR FOTOGRAFIA */
+
+.ed {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: var(--c);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* ETIQUETAS */
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--p);
+    color: #fff;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.novo {
+    background: var(--v);
+}
+
+/* FAVORITOS */
+
+.fav {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 19px;
+}
+
+.fav.on {
+    color: var(--v);
+}
+
+.fav:hover {
+    transform: scale(1.2);
+}
+
+/* INFORMAÇÕES DO PRODUTO */
+
+.info {
+    padding: 16px;
+}
+
+.muted {
+    font-size: 12px;
+    color: #777;
+}
+
+.info h3 {
+    font-size: 15px;
+    margin: 6px 0 8px;
+    min-height: 38px;
+}
+
+.preco {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--v);
+}
+
+.info select {
+    margin: 12px 0 10px;
+}
+
+.comprar {
+    width: 100%;
+    padding: 13px;
+    background: var(--p);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.comprar:hover {
+    background: var(--v);
+}
+
+.mais {
+    display: block;
+    margin: 30px auto 0;
+    padding: 15px 40px;
+    background: var(--p);
+    color: #fff;
+    border-radius: 40px;
+    font-weight: 800;
+}
+
+.mais[hidden] {
+    display: none;
+}
+
+/* =========================================
+   BANNER INFERIOR
+========================================= */
+
+.banner2 {
+    background: var(--v);
+    color: #fff;
+    text-align: center;
+    padding: 70px 5%;
+}
+
+.banner2 h2 {
+    font-family: Impact, sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+}
+
+.banner2 p {
+    margin: 12px 0 24px;
+}
+
+.banner2 button {
+    background: var(--p);
+    color: #fff;
+    padding: 16px 30px;
+    border-radius: 6px;
+    font-weight: 800;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+footer {
+    background: var(--p);
+    color: #bbb;
+    padding: 40px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer .logo {
+    color: #fff;
+}
+
+footer a {
+    display: block;
+    cursor: pointer;
+}
+
+/* =========================================
+   SACOLA DE COMPRAS
+========================================= */
+
+dialog {
+    margin: auto;
+    width: min(480px, 92vw);
+    border: 0;
+    border-radius: 16px;
+    padding: 24px;
+    max-height: 88vh;
+}
+
+dialog::backdrop {
+    background: #000a;
+}
+
+.ch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.fechar {
+    background: none;
+    font-size: 28px;
+}
+
+.ic {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.ic .shirt {
+    width: 64px;
+    filter: none;
+}
+
+.ic button {
+    background: none;
+    color: var(--v);
+    font-weight: 700;
+    padding: 0;
+}
+
+#total {
+    margin: 16px 0;
+}
+
+.fin {
+    width: 100%;
+    padding: 16px;
+    background: var(--v);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+/* =========================================
+   NOTIFICAÇÕES
+========================================= */
+
+.toast {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: var(--p);
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 40px;
+    z-index: 50;
+    transition: .35s;
+}
+
+.toast.on {
+    transform: translate(-50%, 0);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    .hero p {
+        margin-inline: auto;
+    }
+
+    .palco {
+        height: 400px;
+    }
+
+    .stage {
+        transform: scale(.7) !important;
+    }
+
+    .shop {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        position: static;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .busca {
+        flex-basis: 100%;
+        order: 3;
+        max-width: none;
+    }
+}
+
+@media (max-width: 500px) {
+
+    header {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hbtn {
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .palco {
+        height: 290px;
+    }
+
+    .stage {
+        transform: scale(.45) !important;
+    }
+
+    #grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .photo {
+        padding: 20px 12px 12px;
+    }
+
+    .info {
+        padding: 10px;
+    }
+
+    .info h3 {
+        font-size: 12px;
+    }
+
+    .preco {
+        font-size: 18px;
+    }
+
+    .comprar {
+        font-size: 12px;
+    }
+
+    .res {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     FAIXA DE AVISOS
+====================================== -->
+
+<div class="aviso">
+    <div id="marq"></div>
+</div>
+
+<!-- =====================================
+     CABEÇALHO
+====================================== -->
+
+<header>
+
+    <a href="#"
+       class="logo"
+       onclick="escolher('Todos')">
+
+        ARQUIBANCADA<span> FC.</span>
+
+    </a>
+
+    <div class="busca">
+
+        <input
+            type="search"
+            id="q"
+            placeholder="Busque por time, camisa ou modelo..."
+            aria-label="Pesquisar">
+
+    </div>
+
+    <button class="hbtn"
+            onclick="verFavs()">
+
+        ♡ Favoritos
+
+    </button>
+
+    <button class="hbtn"
+            onclick="verSacola()">
+
+        🛒 Sacola (<span id="count">0</span>)
+
+    </button>
+
+</header>
+
+<!-- MENU AUTOMÁTICO -->
+
+<nav id="nav"></nav>
+
+<!-- =====================================
+     APRESENTAÇÃO 3D
+====================================== -->
+
+<section class="hero" id="hero">
+
+    <div>
+
+        <h1>
+            Futebol é mais do que um jogo.
+        </h1>
+
+        <p>
+            Os mantos da temporada 2026/27 dos maiores
+            clubes do Brasil, da Europa e das seleções.
+            Versões torcedor, jogador, feminina e infantil.
+        </p>
+
+        <button
+            class="cta"
+            onclick="escolher('Todos')">
+
+            Ver a coleção
+
+        </button>
+
+    </div>
+
+    <div class="palco">
+
+        <div class="stage" id="stage"></div>
+
+        <div class="tag" id="tag"></div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     BENEFÍCIOS
+====================================== -->
+
+<section class="beneficios">
+
+    <span>
+        ⚽ Brasil, Europa e Seleções
+    </span>
+
+    <span>
+        👕 Torcedor, Jogador, Feminina e Infantil
+    </span>
+
+    <span>
+        🛒 Escolha o tamanho e monte sua sacola
+    </span>
+
+</section>
+
+<!-- =====================================
+     CATÁLOGO
+====================================== -->
+
+<main id="catalogo">
+
+    <h2 id="titulo">
+        Camisas de futebol
+    </h2>
+
+    <p class="sub">
+        Encontre o manto que representa sua paixão.
+    </p>
+
+    <div class="shop">
+
+        <!-- FILTROS -->
+
+        <aside class="filtros">
+
+            <h3>Filtros</h3>
+
+            <label for="region">Categoria</label>
+
+            <select id="region">
+
+                <option>Todos</option>
+                <option>Brasil</option>
+                <option>Europa</option>
+                <option>Seleções</option>
+
+            </select>
+
+            <label for="type">Modelo</label>
+
+            <select id="type">
+
+                <option>Todos</option>
+                <option>Torcedor</option>
+                <option>Jogador</option>
+
+            </select>
+
+            <label for="gender">Público</label>
+
+            <select id="gender">
+
+                <option>Todos</option>
+                <option>Masculino</option>
+                <option>Feminino</option>
+                <option>Infantil</option>
+
+            </select>
+
+            <button class="limpar"
+                    onclick="limpar()">
+
+                Limpar filtros
+
+            </button>
+
+            <button class="limpar"
+                    onclick="alternarEditor()">
+
+                📷 Editor de fotos
+
+            </button>
+
+            <button class="limpar"
+                    onclick="exportar()">
+
+                Salvar HTML com fotos
+
+            </button>
+
+        </aside>
+
+        <!-- LISTA DE PRODUTOS -->
+
+        <section>
+
+            <div class="res">
+
+                <p id="result"></p>
+
+                <select id="sort"
+                        aria-label="Ordenar">
+
+                    <option value="0">
+                        Mais relevantes
+                    </option>
+
+                    <option value="1">
+                        Menor preço
+                    </option>
+
+                    <option value="2">
+                        Maior preço
+                    </option>
+
+                    <option value="3">
+                        Ordem alfabética
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="grid"></div>
+
+            <button class="mais"
+                    id="mais"
+                    onclick="limite += 24; render()">
+
+                Ver mais camisas
+
+            </button>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- =====================================
+     BANNER FINAL
+====================================== -->
+
+<section class="banner2">
+
+    <h2>
+        Vista a história do seu time.
+    </h2>
+
+    <p>
+        Cada camisa guarda uma conquista,
+        uma memória e uma paixão que passa
+        de geração em geração.
+    </p>
+
+    <button onclick="escolher('Todos')">
+
+        Conheça a coleção
+
+    </button>
+
+</section>
+
+<!-- =====================================
+     RODAPÉ
+====================================== -->
+
+<footer>
+
+    <div>
+
+        <div class="logo">
+            ARQUIBANCADA<span> FC.</span>
+        </div>
+
+        <p>Uma loja criada para quem vive futebol.</p>
+
+        <p>Porto Alegre, RS</p>
+
+    </div>
+
+    <div>
+
+        <strong style="color:#fff">
+            Coleções
+        </strong>
+
+        <a onclick="escolher('Brasil')">
+            Times brasileiros
+        </a>
+
+        <a onclick="escolher('Europa')">
+            Times europeus
+        </a>
+
+        <a onclick="escolher('Seleções')">
+            Seleções
+        </a>
+
+        <a onclick="escolher('Feminino')">
+            Camisas femininas
+        </a>
+
+        <a onclick="escolher('Jogador')">
+            Versão jogador
+        </a>
+
+    </div>
+
+    <div>
+
+        <strong style="color:#fff">
+            Informações
+        </strong>
+
+        <p>Loja demonstrativa</p>
+        <p>Preços ilustrativos</p>
+        <p>Pagamento simulado</p>
+
+    </div>
+
+    <p style="
+        width:100%;
+        text-align:center;
+        border-top:1px solid #333;
+        padding-top:18px;
+    ">
+
+        © 2026 Arquibancada FC.
+        Projeto de desenvolvimento Front-End.
+
+    </p>
+
+</footer>
+
+<!-- =====================================
+     SACOLA DE COMPRAS
+====================================== -->
+
+<dialog id="cart">
+
+    <div class="ch">
+
+        <h2>Minha sacola</h2>
+
+        <button
+            class="fechar"
+            onclick="document.getElementById('cart').close()"
+            aria-label="Fechar">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div id="items"></div>
+
+    <h3 id="total"></h3>
+
+    <button class="fin"
+            onclick="finalizar()">
+
+        Finalizar pedido
+
+    </button>
+
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- =====================================
+     JAVASCRIPT COMPLETO
+====================================== -->
+
+<script>
+
+/* =========================================
+   FUNÇÕES AUXILIARES
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const money = v => v.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+const norm = t => t.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+/* =========================================
+   BANCO DE DADOS DOS CLUBES
+
+   v = listras verticais
+   h = listras horizontais
+   x = faixa diagonal
+   s = camisa lisa
+========================================= */
+
+const CLUBES = [
+
+    // TIMES BRASILEIROS
+
+    ["Grêmio", "Brasil",
+        "1b8fd0,111,v",
+        "111,1b8fd0,s",
+        "fff,1b8fd0,s"],
+
+    ["Internacional", "Brasil",
+        "d3121f,fff,s",
+        "fff,d3121f,s",
+        "222,d3121f,s"],
+
+    ["Flamengo", "Brasil",
+        "c8102e,111,h",
+        "fff,c8102e,h",
+        "111,c8102e,s"],
+
+    ["Palmeiras", "Brasil",
+        "0a6b3a,fff,s",
+        "fff,0a6b3a,s"],
+
+    ["Corinthians", "Brasil",
+        "fff,111,s",
+        "111,fff,s"],
+
+    ["São Paulo", "Brasil",
+        "fff,e30613,h",
+        "e30613,111,s"],
+
+    ["Santos", "Brasil",
+        "fff,111,s",
+        "111,fff,s"],
+
+    ["Fluminense", "Brasil",
+        "7b1e3a,0a6b3a,v",
+        "fff,7b1e3a,s"],
+
+    ["Botafogo", "Brasil",
+        "111,fff,v",
+        "fff,111,s"],
+
+    ["Cruzeiro", "Brasil",
+        "1d4fa3,fff,s",
+        "fff,1d4fa3,s"],
+
+    ["Atlético-MG", "Brasil",
+        "111,fff,v",
+        "fff,111,s"],
+
+    ["Vasco", "Brasil",
+        "111,fff,x",
+        "fff,111,x"],
+
+    // TIMES EUROPEUS
+
+    ["Real Madrid", "Europa",
+        "fff,c9a227,s",
+        "0f5132,fff,s",
+        "f2a0c0,222,s"],
+
+    ["Barcelona", "Europa",
+        "a50044,004d98,v",
+        "f4c20d,a50044,s",
+        "111,a50044,s"],
+
+    ["Manchester United", "Europa",
+        "da291c,111,s",
+        "fff,da291c,s",
+        "d9c9a3,111,s"],
+
+    ["Liverpool", "Europa",
+        "c8102e,fff,s",
+        "fff,0a6b3a,s",
+        "111,c8102e,s"],
+
+    ["Arsenal", "Europa",
+        "ef0107,fff,s",
+        "1b2a5c,ef0107,s"],
+
+    ["Manchester City", "Europa",
+        "6cabdd,fff,s",
+        "111,6cabdd,s"],
+
+    ["Chelsea", "Europa",
+        "034694,fff,s",
+        "fff,034694,s"],
+
+    ["Bayern de Munique", "Europa",
+        "dc052d,fff,s",
+        "fff,dc052d,s"],
+
+    ["PSG", "Europa",
+        "004170,da291c,x",
+        "fff,004170,s"],
+
+    ["Juventus", "Europa",
+        "fff,111,v",
+        "111,fff,s"],
+
+    ["Milan", "Europa",
+        "d71920,111,v",
+        "fff,d71920,s"],
+
+    ["Inter de Milão", "Europa",
+        "0a1f5c,111,v",
+        "fff,0a1f5c,s"],
+
+    ["Borussia Dortmund", "Europa",
+        "fdd835,111,s",
+        "111,fdd835,s"],
+
+    ["Roma", "Europa",
+        "8e1f2f,f0a500,s",
+        "fff,8e1f2f,s"],
+
+    // SELEÇÕES
+
+    ["Brasil", "Seleções",
+        "fdd835,0a6b3a,s",
+        "1d4fa3,fdd835,s"],
+
+    ["Argentina", "Seleções",
+        "75aadb,fff,v",
+        "111,75aadb,s"],
+
+    ["França", "Seleções",
+        "0b2a6b,fff,s",
+        "fff,0b2a6b,s"],
+
+    ["Portugal", "Seleções",
+        "8e1f2f,0a6b3a,s",
+        "fff,8e1f2f,s"],
+
+    ["Espanha", "Seleções",
+        "c8102e,fdd835,s",
+        "1b2a5c,c8102e,s"],
+
+    ["Alemanha", "Seleções",
+        "fff,111,s",
+        "111,c8102e,s"]
+
+];
+
+/* =========================================
+   CRIAÇÃO AUTOMÁTICA DOS PRODUTOS
+========================================= */
+
+const NUM = ["I", "II", "III"];
+
+const BASE = {
+
+    Brasil: 349.90,
+    Europa: 449.90,
+    "Seleções": 399.90
+
+};
+
+const data = [];
+
+CLUBES.forEach(([n, r, ...ks]) => {
+
+    ks.forEach((s, j) => {
+
+        const k = s.split(",").map(
+            (x, i) => i < 2 ? "#" + x : x
+        );
+
+        const nome = `${n} ${NUM[j]} ${
+            r === "Seleções"
+                ? "Copa 2026"
+                : "2026/27"
+        }`;
+
+        const sg = norm(n)
+            .slice(0, 3)
+            .toUpperCase();
+
+        const b = BASE[r];
+
+        const add = (suf, t, g, p) => {
+
+            data.push({
+
+                n: nome + suf,
+                r: r,
+                t: t,
+                g: g,
+                p: p,
+                k: k,
+                sg: sg,
+                novo: j === 0
+
+            });
+        };
+
+        // CAMISA MASCULINA
+
+        add("", "Torcedor", "Masculino", b);
+
+        if (j === 0) {
+
+            // VERSÃO JOGADOR
+
+            add(
+                " Jogador",
+                "Jogador",
+                "Masculino",
+                b + 350
+            );
+
+            // VERSÃO FEMININA
+
+            add(
+                " Feminina",
+                "Torcedor",
+                "Feminino",
+                b
+            );
+
+            // VERSÃO INFANTIL
+
+            add(
+                " Infantil",
+                "Torcedor",
+                "Infantil",
+                b - 150
+            );
+
+        } else if (r !== "Seleções") {
+
+            add(
+                " Feminina",
+                "Torcedor",
+                "Feminino",
+                b
+            );
+
+        }
+
+    });
+
+});
+
+/* =========================================
+   FOTOGRAFIAS DAS CAMISAS
+========================================= */
+
+const A =
+    "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/";
+
+const FOTOS = /*F*/ {
+
+    "Grêmio I 2026/27 Jogador":
+        "https://static.ativaesportes.com.br/public/ativaesportes/imagens/produtos/camiseta-new-balance-m-c-gremio-jogador-i-2026-mt831872-pcb-6a071b52dc90b.jpg",
+
+    "Internacional I 2026/27":
+        "https://static.lojadointer.com.br/produtos/camisa-internacional-i-2627-sn-torcedor-adidas-masculina/16/FBA-83G2-016/FBA-83G2-016_zoom1.jpg?ts=1782618547",
+
+    "Palmeiras I 2026/27":
+        "https://images.puma.com/image/upload/f_auto,q_auto,w_2000,b_rgb:FAFAFA/global/787218/99/fnd/BRA/fmt/png",
+
+    "Internacional I 2026/27 Feminina":
+        A + "9dd7a0127e2d4e46aa0d449422c9602b_9366/Camisa_I_SC_Internacional_26_Vermelho_KA5445_01_laydown.jpg",
+
+    "Flamengo III 2026/27 Feminina":
+        A + "2c67c3ed204d4417a4224f77cca720a6_9366/Camisa_III_CR_Flamengo_26-27_Vermelho_JZ3144_01_laydown.jpg",
+
+    "Flamengo II 2026/27 Feminina":
+        A + "49c977ceff0d41a28023173fd0107a8f_9366/Camisa_II_CR_Flamengo_26_Branco_JZ8882_01_laydown.jpg",
+
+    "Corinthians II 2026/27 Feminina":
+        "https://imgnike-a.akamaihd.net/1920x1920/098112IDA4.jpg",
+
+    "Cruzeiro I 2026/27 Feminina":
+        A + "83151def0dcf4f35b9bc09f6ae5a7597_9366/Camisa_I_Cruzeiro_26_Azul_KT0132_01_laydown.jpg",
+
+    "Cruzeiro II 2026/27 Feminina":
+        A + "868fee938f52468988e057d01190671a_9366/Camisa_II_Cruzeiro_26_Branco_KS0170_01_laydown.jpg",
+
+    "Real Madrid I 2026/27":
+        "https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/bdc2547033744d288d8fbbae405a8ab4_9366/Koszulka_podstawowa_Real_Madryt_26-27_Bialy_KC3989_01_laydown.jpg",
+
+    "Real Madrid I 2026/27 Jogador":
+        A + "befb1f8bee2446b0a9112e3c924296e6_9366/Camisa_I_Real_Madrid_26-27_Versao_do_Jogador_Branco_JZ7218_HM51.jpg",
+
+    "Real Madrid II 2026/27 Feminina":
+        A + "fd14b6e822344f53bc3f6c5f2ff9f89f_9366/Camisa_II_Real_Madrid_26-27_Verde_KC3990_21_model.jpg",
+
+    "Real Madrid III 2026/27 Feminina":
+        A + "c1aa30570f5d401fb0b9da9d6af79c81_9366/Camisa_III_Real_Madrid_26-27_Rosa_KC3958_21_model.jpg",
+
+    "Barcelona I 2026/27":
+        "https://www.prodirectsport.us/cdn/shop/files/1053713_main.jpg?v=1782892083",
+
+    "Manchester United III 2026/27":
+        A + "68337ff75b35441aa6d284c88f941ede_9366/Camisa_III_Manchester_United_26-27_Bege_KA6876_21_model.jpg",
+
+    "Liverpool II 2026/27 Feminina":
+        A + "065d1cfc81c04e2398bc3132e27d9868_9366/Camisa_II_Liverpool_FC_26-27_Branco_KB8298_21_model.jpg",
+
+    "Liverpool III 2026/27 Feminina":
+        A + "4c8a1c04cd2443cfbadad96f96081301_9366/Camisa_III_Liverpool_FC_26-27_Preto_KB8287_21_model.jpg",
+
+    "Liverpool III 2026/27":
+        A + "9134448803f6442fa15f7be2cbde2908_9366/Camisa_III_Liverpool_FC_26-27_Preto_KA6855_21_model.jpg",
+
+    "Arsenal I 2026/27":
+        A + "e6528a9d23f348579a16aa05dba72d2b_9366/Camisa_I_Arsenal_FC_26-27_Vermelho_JZ3168_21_model.jpg",
+
+    "Bayern de Munique II 2026/27":
+        A + "51bd64b7e93246a4805fbff5f3cbfe10_9366/Camisa_II_Bayern_de_Munique_26-27_Branco_JZ3069_21_model.jpg",
+
+    "Roma II 2026/27":
+        A + "7214ed19dad041f0b8ec127e2236d2eb_9366/Camisa_II_AS_Roma_26-27_Branco_KV2833_21_model.jpg"
+
+} /*F*/;
+
+/* =========================================
+   DESENHO DAS CAMISAS EM SVG
+========================================= */
+
+let uid = 0;
+
+function shirt(k, sg) {
+
+    const [a, b, s] = k;
+
+    const id = "s" + uid++;
+
+    const P =
+        "M70 10 30 28 5 80 35 95 50 72V205Q50 212 58 212H142Q150 212 150 205V72L165 95 195 80 170 28 130 10Q100 32 70 10Z";
+
+    let pat = "";
+
+    // LISTRAS VERTICAIS
+
+    if (s === "v") {
+
+        for (let x = 40; x < 170; x += 22) {
+
+            pat += `
+                <rect
+                    x="${x}"
+                    width="11"
+                    height="222"
+                    fill="${b}"
+                />
+            `;
+
+        }
+
+    }
+
+    // LISTRAS HORIZONTAIS
+
+    if (s === "h") {
+
+        for (let y = 30; y < 222; y += 36) {
+
+            pat += `
+                <rect
+                    y="${y}"
+                    width="200"
+                    height="16"
+                    fill="${b}"
+                />
+            `;
+
+        }
+
+    }
+
+    // FAIXA DIAGONAL
+
+    if (s === "x") {
+
+        pat = `
+            <polygon
+                points="0 60 0 110 200 200 200 150"
+                fill="${b}"
+            />
+        `;
+
+    }
+
+    return `
+
+        <svg
+            viewBox="0 0 200 222"
+            class="shirt"
+            role="img"
+            aria-label="Camisa ${sg}">
+
+            <defs>
+
+                <clipPath id="${id}">
+
+                    <path d="${P}"/>
+
+                </clipPath>
+
+                <linearGradient
+                    id="${id}g"
+                    x1="0"
+                    x2="1">
+
+                    <stop
+                        offset="0"
+                        stop-opacity=".2"/>
+
+                    <stop
+                        offset=".5"
+                        stop-color="#fff"
+                        stop-opacity=".12"/>
+
+                    <stop
+                        offset="1"
+                        stop-opacity=".25"/>
+
+                </linearGradient>
+
+            </defs>
+
+            <g clip-path="url(#${id})">
+
+                <rect
+                    width="200"
+                    height="222"
+                    fill="${a}"/>
+
+                ${pat}
+
+                <rect
+                    width="200"
+                    height="222"
+                    fill="url(#${id}g)"/>
+
+                <rect
+                    class="shine"
+                    x="0"
+                    width="36"
+                    height="240"/>
+
+            </g>
+
+            <path
+                d="${P}"
+                fill="none"
+                stroke="${b}"
+                stroke-width="3"/>
+
+            <path
+                d="M70 10Q100 36 130 10"
+                fill="none"
+                stroke="${b}"
+                stroke-width="6"/>
+
+            <text
+                x="100"
+                y="130"
+                text-anchor="middle"
+                font-size="30"
+                font-weight="900"
+                font-family="Impact, Arial Black, sans-serif"
+                fill="${b}"
+                stroke="${a}"
+                stroke-width="4"
+                paint-order="stroke">
+
+                ${sg}
+
+            </text>
+
+        </svg>
+
+    `;
+
+}
+
+/* =========================================
+   ARMAZENAMENTO LOCAL
+========================================= */
+
+const ler = (c, p) => {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(c)
+        ) ?? p;
+
+    } catch {
+
+        return p;
+
+    }
+
+};
+
+let bag = ler("afc-sacola-v4", [])
+    .filter(x => x && data[x.i]);
+
+let favs = ler("afc-favs-v4", [])
+    .filter(i => data[i]);
+
+let tam = {};
+
+let apenasFavs = false;
+
+let limite = 24;
+
+let toastT;
+
+const gravar = (c, v) => {
+
+    try {
+
+        localStorage.setItem(
+            c,
+            JSON.stringify(v)
+        );
+
+    } catch {}
+
+};
+
+let fotosSalvas = ler("afc-fotos-v4", {});
+
+let editor = false;
+
+if (!fotosSalvas || typeof fotosSalvas !== "object") {
+
+    fotosSalvas = {};
+
+}
+
+data.forEach(p => {
+
+    const s = fotosSalvas[p.n];
+
+    p.f = (
+        typeof s === "string" &&
+        s.startsWith("data:image/")
+    )
+
+        ? s
+
+        : (FOTOS[p.n] || "");
+
+});
+
+/* =========================================
+   MENU DE CATEGORIAS
+========================================= */
+
+const abas = [
+
+    ["Todos", "Início"],
+    ["Brasil", "Times brasileiros"],
+    ["Europa", "Times europeus"],
+    ["Seleções", "Seleções"],
+    ["Feminino", "Feminino"],
+    ["Infantil", "Infantil"],
+    ["Jogador", "Jogador"],
+    ["Torcedor", "Torcedor"]
+
+];
+
+$("nav").innerHTML = abas.map(([c, n]) => `
+
+    <button
+        data-t="${c}"
+        class="${c === "Todos" ? "on" : ""}"
+        onclick="escolher('${c}')">
+
+        ${n}
+
+    </button>
+
+`).join("");
+
+const TIT = {
+
+    Todos: "Camisas de futebol",
+    Brasil: "Times brasileiros",
+    Europa: "Times europeus",
+    "Seleções": "Seleções",
+    Feminino: "Camisas femininas",
+    Infantil: "Camisas infantis",
+    Jogador: "Versão jogador",
+    Torcedor: "Versão torcedor"
+
+};
+
+function marcar(c) {
+
+    document.querySelectorAll("nav button")
+        .forEach(b => {
+
+            b.classList.toggle(
+                "on",
+                b.dataset.t === c
+            );
+
+        });
+
+}
+
+function escolher(c) {
+
+    apenasFavs = false;
+
+    limite = 24;
+
+    $("q").value = "";
+
+    ["region", "type", "gender"]
+        .forEach(i => $(i).value = "Todos");
+
+    if (["Brasil", "Europa", "Seleções"].includes(c)) {
+
+        $("region").value = c;
+
+    }
+
+    if (c === "Feminino" || c === "Infantil") {
+
+        $("gender").value = c;
+
+    }
+
+    if (c === "Jogador" || c === "Torcedor") {
+
+        $("type").value = c;
+
+    }
+
+    $("titulo").textContent = TIT[c];
+
+    marcar(c);
+
+    render();
+
+    if (c === "Todos") {
+
+        scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        $("catalogo").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+}
+
+function limpar() {
+
+    $("sort").value = "0";
+
+    escolher("Todos");
+
+}
+
+/* =========================================
+   RENDERIZAÇÃO DOS PRODUTOS
+========================================= */
+
+function render() {
+
+    const q = norm($("q").value);
+
+    const r = $("region").value;
+
+    const t = $("type").value;
+
+    const g = $("gender").value;
+
+    const o = $("sort").value;
+
+    let l = data.map((p, i) => ({p, i}))
+
+        .filter(({p, i}) =>
+
+            norm(
+                p.n + " " +
+                p.r + " " +
+                p.g + " " +
+                p.t
+            ).includes(q)
+
+            && (r === "Todos" || p.r === r)
+
+            && (t === "Todos" || p.t === t)
+
+            && (g === "Todos" || p.g === g)
+
+            && (!apenasFavs || favs.includes(i))
+
+        );
+
+    // ORDENAÇÃO POR PREÇO
+
+    if (o === "1") {
+
+        l.sort((a, b) => a.p.p - b.p.p);
+
+    }
+
+    if (o === "2") {
+
+        l.sort((a, b) => b.p.p - a.p.p);
+
+    }
+
+    if (o === "3") {
+
+        l.sort((a, b) =>
+            a.p.n.localeCompare(b.p.n)
+        );
+
+    }
+
+    $("result").textContent =
+        l.length + " produtos encontrados";
+
+    $("mais").hidden = l.length <= limite;
+
+    $("grid").innerHTML = l.slice(0, limite)
+
+        .map(({p, i}, n) => `
+
+        <article
+            class="card"
+            style="animation-delay:${(n % 24) * 25}ms">
+
+            <div class="photo">
+
+                ${shirt(p.k, p.sg)}
+
+                ${p.f ? `
+
+                    <img
+                        class="pf"
+                        src="${p.f}"
+                        alt="Camisa ${p.n}"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        onerror="this.remove()">
+
+                ` : ""}
+
+                <span class="badge ${p.novo ? "novo" : ""}">
+
+                    ${p.novo ? "Lançamento" : p.t}
+
+                </span>
+
+                <button
+                    class="fav ${favs.includes(i) ? "on" : ""}"
+                    onclick="favoritar(${i})"
+                    aria-label="Favoritar">
+
+                    ${favs.includes(i) ? "♥" : "♡"}
+
+                </button>
+
+            </div>
+
+            <div class="info">
+
+                <span class="muted">
+
+                    ${p.r} • ${p.g} • ${p.t}
+
+                </span>
+
+                <h3>
+
+                    Camisa ${p.n}
+
+                </h3>
+
+                <p class="preco">
+
+                    ${money(p.p)}
+
+                </p>
+
+                <select
+                    id="size${i}"
+                    aria-label="Tamanho"
+                    onchange="tam[${i}] = this.value">
+
+                    <option value="">
+                        Escolha o tamanho
+                    </option>
+
+                    ${(
+                        p.g === "Infantil"
+
+                        ? ["6", "8", "10", "12", "14"]
+
+                        : ["P", "M", "G", "GG", "XG"]
+
+                    ).map(s => `
+
+                        <option
+                            ${tam[i] === s ? "selected" : ""}>
+
+                            ${s}
+
+                        </option>
+
+                    `).join("")}
+
+                </select>
+
+                ${editor ? `
+
+                    <button
+                        class="ed"
+                        onclick="trocarFoto(${i})">
+
+                        Inserir / trocar foto
+
+                    </button>
+
+                ` : ""}
+
+                <button
+                    class="comprar"
+                    onclick="add(${i})">
+
+                    Adicionar à sacola
+
+                </button>
+
+            </div>
+
+        </article>
+
+    `).join("") || `
+
+        <p style="
+            grid-column:1/-1;
+            padding:40px;
+            color:#777;
+        ">
+
+            Nenhuma camisa encontrada.
+            Tente outro filtro ou limpe a busca.
+
+        </p>
+
+    `;
+
+}
+
+/* =========================================
+   MOVIMENTAÇÃO 3D DOS PRODUTOS
+========================================= */
+
+$("grid").addEventListener("mousemove", e => {
+
+    const f = e.target.closest(".photo");
+
+    if (!f) return;
+
+    const r = f.getBoundingClientRect();
+
+    const x = (e.clientX - r.left) / r.width - .5;
+
+    const y = (e.clientY - r.top) / r.height - .5;
+
+    f.querySelectorAll(".shirt, .pf")
+        .forEach(s => {
+
+            s.style.transform = `
+
+                rotateY(${x * 30}deg)
+                rotateX(${-y * 24}deg)
+                scale(1.08)
+
+            `;
+
+        });
+
+});
+
+$("grid").addEventListener("mouseout", e => {
+
+    const f = e.target.closest(".photo");
+
+    if (f && !f.contains(e.relatedTarget)) {
+
+        f.querySelectorAll(".shirt, .pf")
+            .forEach(s => {
+
+                s.style.transform = "";
+
+            });
+
+    }
+
+});
+
+/* =========================================
+   SISTEMA DE FAVORITOS
+========================================= */
+
+function favoritar(i) {
+
+    if (favs.includes(i)) {
+
+        favs = favs.filter(x => x !== i);
+
+        aviso("Removida dos favoritos.");
+
+    } else {
+
+        favs.push(i);
+
+        aviso("Adicionada aos favoritos!");
+
+    }
+
+    gravar("afc-favs-v4", favs);
+
+    render();
+
+}
+
+function verFavs() {
+
+    limpar();
+
+    apenasFavs = true;
+
+    $("titulo").textContent =
+        "Minhas camisas favoritas";
+
+    render();
+
+    $("catalogo").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+/* =========================================
+   SISTEMA DA SACOLA
+========================================= */
+
+function add(i) {
+
+    const s = $("size" + i).value;
+
+    if (!s) {
+
+        return aviso(
+            "Escolha o tamanho da camisa."
+        );
+
+    }
+
+    bag.push({i, s});
+
+    salvar();
+
+    aviso("Camisa adicionada à sacola!");
+
+}
+
+function salvar() {
+
+    $("count").textContent = bag.length;
+
+    gravar("afc-sacola-v4", bag);
+
+}
+
+function verSacola() {
+
+    $("items").innerHTML = bag.map((x, j) => {
+
+        const p = data[x.i];
+
+        return `
+
+            <div class="ic">
+
+                ${shirt(p.k, p.sg)}
+
+                <div>
+
+                    <h4>${p.n}</h4>
+
+                    <p>Tamanho: ${x.s}</p>
+
+                    <strong>
+                        ${money(p.p)}
+                    </strong>
+
+                    <br>
+
+                    <button onclick="tirar(${j})">
+
+                        Remover
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("") || "<p>Sua sacola está vazia.</p>";
+
+    $("total").textContent = "Total: " + money(
+
+        bag.reduce(
+            (v, x) => v + data[x.i].p,
+            0
+        )
+
+    );
+
+    if (!$("cart").open) {
+
+        $("cart").showModal();
+
+    }
+
+}
+
+function tirar(j) {
+
+    bag.splice(j, 1);
+
+    salvar();
+
+    verSacola();
+
+}
+
+function finalizar() {
+
+    if (bag.length) {
+
+        alert(
+            "Pedido simulado com sucesso! " +
+            "Nenhuma cobrança foi realizada."
+        );
+
+    } else {
+
+        alert("Sua sacola está vazia.");
+
+    }
+
+}
+
+/* =========================================
+   NOTIFICAÇÕES
+========================================= */
+
+function aviso(m) {
+
+    const t = $("toast");
+
+    t.textContent = m;
+
+    t.classList.add("on");
+
+    clearTimeout(toastT);
+
+    toastT = setTimeout(() => {
+
+        t.classList.remove("on");
+
+    }, 2600);
+
+}
+
+/* =========================================
+   EDITOR DE FOTOGRAFIAS
+========================================= */
+
+function alternarEditor() {
+
+    editor = !editor;
+
+    render();
+
+    aviso(
+
+        editor
+
+            ? "Editor de fotos ativado."
+
+            : "Editor de fotos desativado."
+
+    );
+
+}
+
+function trocarFoto(i) {
+
+    const inp = document.createElement("input");
+
+    inp.type = "file";
+
+    inp.accept = "image/jpeg,image/png,image/webp";
+
+    inp.onchange = () => {
+
+        const a = inp.files[0];
+
+        if (!a) return;
+
+        const img = new Image();
+
+        const endereco = URL.createObjectURL(a);
+
+        img.onload = () => {
+
+            const k = Math.min(
+
+                1,
+
+                900 / Math.max(img.width, img.height)
+
+            );
+
+            const c = document.createElement("canvas");
+
+            c.width = Math.max(
+                1,
+                Math.round(img.width * k)
+            );
+
+            c.height = Math.max(
+                1,
+                Math.round(img.height * k)
+            );
+
+            const x = c.getContext("2d");
+
+            x.fillStyle = "#fff";
+
+            x.fillRect(
+                0,
+                0,
+                c.width,
+                c.height
+            );
+
+            x.drawImage(
+                img,
+                0,
+                0,
+                c.width,
+                c.height
+            );
+
+            const f = c.toDataURL("image/jpeg", .85);
+
+            URL.revokeObjectURL(endereco);
+
+            data[i].f = f;
+
+            fotosSalvas[data[i].n] = f;
+
+            try {
+
+                localStorage.setItem(
+
+                    "afc-fotos-v4",
+
+                    JSON.stringify(fotosSalvas)
+
+                );
+
+                aviso("Foto atualizada!");
+
+            } catch {
+
+                aviso(
+                    "Foto inserida. Use Salvar HTML com fotos."
+                );
+
+            }
+
+            render();
+
+        };
+
+        img.onerror = () => {
+
+            URL.revokeObjectURL(endereco);
+
+            alert("Arquivo de imagem inválido.");
+
+        };
+
+        img.src = endereco;
+
+    };
+
+    inp.click();
+
+}
+
+/* =========================================
+   EXPORTAR SITE COM AS FOTOGRAFIAS
+========================================= */
+
+function exportar() {
+
+    const c = document.documentElement.cloneNode(true);
+
+    ["grid", "stage", "items"].forEach(id => {
+
+        const e = c.querySelector("#" + id);
+
+        if (e) e.innerHTML = "";
+
+    });
+
+    const s = [...c.querySelectorAll("script")]
+
+        .find(e =>
+            e.textContent.includes("const FOTOS=") ||
+            e.textContent.includes("const FOTOS =")
+        );
+
+    if (!s) {
+
+        return alert("Não foi possível exportar.");
+
+    }
+
+    const m = "/" + "*F*" + "/";
+
+    const t = s.textContent;
+
+    const a = t.indexOf(m);
+
+    const b = t.indexOf(m, a + 5);
+
+    if (a < 0 || b < 0) {
+
+        return alert("Não foi possível exportar.");
+
+    }
+
+    const j = JSON.stringify({
+
+        ...FOTOS,
+
+        ...fotosSalvas
+
+    }).replace(/</g, "\\u003c");
+
+    s.textContent =
+
+        t.slice(0, a + 5) +
+
+        j +
+
+        t.slice(b);
+
+    const url = URL.createObjectURL(
+
+        new Blob(
+
+            ["<!DOCTYPE html>\n" + c.outerHTML],
+
+            {type: "text/html;charset=utf-8"}
+
+        )
+
+    );
+
+    const l = document.createElement("a");
+
+    l.href = url;
+
+    l.download = "index.html";
+
+    l.click();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+
+/* =========================================
+   APRESENTAÇÃO ANIMADA EM 3D
+========================================= */
+
+const dest = [
+
+    "Flamengo I",
+    "Grêmio I",
+    "Real Madrid I",
+    "Brasil I",
+    "Barcelona I",
+    "Internacional I",
+    "PSG I",
+    "Argentina I"
+
+].map(n => data.find(p =>
+
+    p.n.startsWith(n + " ")
+
+    && p.t === "Torcedor"
+
+    && p.g === "Masculino"
+
+)).filter(Boolean);
+
+let h = 0;
+
+function hero() {
+
+    const g = d => dest[
+
+        (h + d + dest.length) % dest.length
+
+    ];
+
+    const c = g(0);
+
+    $("stage").innerHTML = `
+
+        <div class="it e">
+
+            ${shirt(g(-1).k, g(-1).sg)}
+
+        </div>
+
+        <div class="it d">
+
+            ${shirt(g(1).k, g(1).sg)}
+
+        </div>
+
+        <div class="it c">
+
+            ${shirt(c.k, c.sg)}
+
+        </div>
+
+    `;
+
+    $("tag").textContent = c.n;
+
+    $("hero").style.setProperty(
+
+        "--glow",
+
+        c.k[0] + "66"
+
+    );
+
+    h = (h + 1) % dest.length;
+
+}
+
+/* ACOMPANHAMENTO DO MOUSE */
+
+$("hero").addEventListener("mousemove", e => {
+
+    const r = $("hero").getBoundingClientRect();
+
+    $("stage").style.transform = `
+
+        rotateY(${
+            ((e.clientX - r.left) / r.width - .5) * 18
+        }deg)
+
+        rotateX(${
+            -((e.clientY - r.top) / r.height - .5) * 12
+        }deg)
+
+    `;
+
+});
+
+$("hero").addEventListener("mouseleave", () => {
+
+    $("stage").style.transform = "";
+
+});
+
+/* TROCA AUTOMÁTICA DAS CAMISAS */
+
+hero();
+
+if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+
+    // Carrossel antigo desativado.
+// O novo carrossel controla as animações.
+
+}
+
+/* =========================================
+   FAIXA DE AVISOS ANIMADA
+========================================= */
+
+const faixa = [
+
+    "Coleção 2026/27",
+
+    "Brasil, Europa e Seleções",
+
+    "Versão jogador, torcedor, feminina e infantil",
+
+    "Loja demonstrativa"
+
+].map(t => `
+
+    <span>★ ${t}</span>
+
+`).join("");
+
+$("marq").innerHTML = faixa.repeat(6);
+
+/* =========================================
+   FUNCIONAMENTO DOS FILTROS
+========================================= */
+
+["region", "type", "gender", "sort"]
+
+    .forEach(i => {
+
+        $(i).addEventListener("change", () => {
+
+            limite = 24;
+
+            render();
+
+        });
+
+    });
+
+$("q").addEventListener("input", () => {
+
+    limite = 24;
+
+    render();
+
+});
+
+/* =========================================
+   INICIALIZAÇÃO DO SITE
+========================================= */
+
+salvar();
+
+render();
+
+</script>
+
+<style>
+
+/* =====================================
+   FOTOGRAFIAS REAIS DO CATÁLOGO
+===================================== */
+
+.photo {
+    height: 290px;
+    padding: 0;
+    background: #f5f3ef;
+    overflow: hidden;
+}
+
+.photo .shirt {
+    display: none;
+}
+
+.photo .pf {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    background: #f5f3ef;
+    transition: transform .3s;
+}
+
+.photo::before {
+    content: "Foto ainda não disponível";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #777;
+    font-size: 13px;
+}
+
+/* FOTOGRAFIAS NA APRESENTAÇÃO 3D */
+
+.stage .fotoHero {
+    width: 100%;
+    height: 390px;
+    object-fit: contain;
+    border-radius: 18px;
+    filter: drop-shadow(0 20px 20px #0008);
+}
+
+.mais[hidden] {
+    display: none;
+}
+
+</style>
+
+<script>
+
+/* =====================================
+   NOVAS FOTOGRAFIAS OFICIAIS
+===================================== */
+
+const novasFotos = {
+
+    // CORINTHIANS - TORCEDOR
+
+    "Corinthians I 2026/27":
+        "https://imgnike-a.akamaihd.net/1920x1920/10700051A16.jpg",
+
+    // CORINTHIANS - JOGADOR
+
+    "Corinthians I 2026/27 Jogador":
+        "https://imgnike-a.akamaihd.net/1920x1920/10398551A4.jpg",
+
+    // BARCELONA - INFANTIL
+
+    "Barcelona I 2026/27 Infantil":
+        "https://imgnike-a.akamaihd.net/1920x1920/110160NDA7.jpg",
+
+    // REAL MADRID - FEMININA
+
+    "Real Madrid I 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/c548a2002b64469790374b51af279885_9366/Camisa_I_Real_Madrid_26-27_Branco_KC3989_21_model.jpg",
+
+    // ARGENTINA - FEMININA
+
+    "Argentina I Copa 2026 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/2ac91f8ac51b40f48e8d2d1260c7ec1d_9366/Camisa_I_Selecao_Argentina_26_Branco_KA8125_21_model.jpg",
+
+    // ALEMANHA - FEMININA
+
+    "Alemanha I Copa 2026 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/55d6d19cfd744793a99f054c23c39de4_9366/Camisa_I_Alemanha_26_Branco_JZ4559_21_model.jpg"
+
+};
+
+/* =====================================
+   ATUALIZAR BANCO DE FOTOGRAFIAS
+===================================== */
+
+Object.assign(FOTOS, novasFotos);
+
+data.forEach(p => {
+
+    if (novasFotos[p.n] && !fotosSalvas[p.n]) {
+
+        p.f = novasFotos[p.n];
+
+    }
+
+});
+
+/* =====================================
+   APRESENTAÇÃO 3D COM FOTOGRAFIAS
+===================================== */
+
+function atualizarHeroFotos() {
+
+    const centro = data.find(
+        p => p.n === $("tag").textContent
+    );
+
+    if (!centro) return;
+
+    const i = dest.indexOf(centro);
+
+    if (i < 0) return;
+
+    const posicoes = [
+
+        [".e", -1],
+
+        [".c", 0],
+
+        [".d", 1]
+
+    ];
+
+    posicoes.forEach(([classe, deslocamento]) => {
+
+        const produto = dest[
+
+            (i + deslocamento + dest.length)
+
+            % dest.length
+
+        ];
+
+        const caixa = $("stage")
+            .querySelector(classe);
+
+        if (!caixa) return;
+
+        if (!produto.f) return;
+
+        if (caixa.querySelector("img")) return;
+
+        const img = document.createElement("img");
+
+        img.className = "fotoHero";
+
+        img.alt = produto.n;
+
+        img.referrerPolicy = "no-referrer";
+
+        img.onload = () => {
+
+            caixa.replaceChildren(img);
+
+        };
+
+        img.src = produto.f;
+
+    });
+
+}
+
+/* =====================================
+   ATUALIZAÇÃO AUTOMÁTICA
+===================================== */
+
+const observadorFotos = new MutationObserver(
+
+    atualizarHeroFotos
+
+);
+
+observadorFotos.observe(
+
+    $("tag"),
+
+    {
+
+        childList: true
+
+    }
+
+);
+
+atualizarHeroFotos();
+
+render();
+
+</script>
+<style>
+/* =====================================
+   CORREÇÃO FINAL DE FOTOS
+===================================== */
+
+.photo{
+    height:290px;
+    padding:0;
+    background:#f5f3ef;
+    overflow:hidden;
+}
+
+.photo .shirt{
+    display:none;
+}
+
+.photo .pf{
+    width:100%;
+    height:100%;
+    padding:12px;
+    object-fit:contain;
+    mix-blend-mode:normal;
+    background:#f5f3ef;
+    transition:transform .3s;
+}
+
+.photo::before{
+    content:"Foto ainda não disponível";
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    color:#777;
+    font-size:13px;
+}
+
+.stage .it{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.stage .fotoHero{
+    width:100%;
+    height:390px;
+    object-fit:contain;
+    filter:drop-shadow(0 20px 20px #0008);
+}
+
+.stage .it.e .fotoHero,
+.stage .it.d .fotoHero{
+    height:320px;
+    opacity:.92;
+}
+</style>
+
+<script>
+/* =====================================
+   MAIS FOTOS REAIS
+===================================== */
+
+const fotosExtrasTop = {
+    "Corinthians I 2026/27":
+        "https://imgnike-a.akamaihd.net/1920x1920/10700051A16.jpg",
+
+    "Corinthians I 2026/27 Jogador":
+        "https://imgnike-a.akamaihd.net/1920x1920/10398551A4.jpg",
+
+    "Argentina I Copa 2026 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/2ac91f8ac51b40f48e8d2d1260c7ec1d_9366/Camisa_I_Selecao_Argentina_26_Branco_KA8125_21_model.jpg",
+
+    "Alemanha I Copa 2026 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/55d6d19cfd744793a99f054c23c39de4_9366/Camisa_I_Alemanha_26_Branco_JZ4559_21_model.jpg",
+
+    "Real Madrid I 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/c548a2002b64469790374b51af279885_9366/Camisa_I_Real_Madrid_26-27_Branco_KC3989_21_model.jpg"
+};
+
+Object.assign(FOTOS, fotosExtrasTop);
+
+/* =====================================
+   FUNÇÕES DE APOIO
+===================================== */
+
+function urlFoto(nome){
+    return (fotosSalvas && fotosSalvas[nome]) || FOTOS[nome] || "";
+}
+
+function baseNome(nome){
+    return nome.replace(/ (Jogador|Feminina|Infantil)$/, "");
+}
+
+function nomeClube(nome){
+    return baseNome(nome).replace(/ (I|II|III) (2026\/27|Copa 2026)$/, "");
+}
+
+/* =====================================
+   ESCOLHE A MELHOR FOTO DISPONÍVEL
+===================================== */
+
+function fotoDoProduto(p){
+
+    if(!p) return "";
+
+    const base = baseNome(p.n);
+
+    const tentativas = [
+        p.n,
+        base,
+        base + " Jogador",
+        base + " Feminina",
+        base + " Infantil"
+    ];
+
+    for(const n of tentativas){
+        const u = urlFoto(n);
+        if(u) return u;
+    }
+
+    const relacionados = data.filter(x => baseNome(x.n) === base);
+
+    for(const rel of relacionados){
+        const u = urlFoto(rel.n);
+        if(u) return u;
+    }
+
+    const clube = nomeClube(p.n);
+    const mesmoClube = data.filter(x => nomeClube(x.n) === clube);
+
+    for(const rel of mesmoClube){
+        const u = urlFoto(rel.n);
+        if(u) return u;
+    }
+
+    return "";
+}
+
+/* =====================================
+   PREENCHE O CATÁLOGO COM FOTO REAL
+===================================== */
+
+data.forEach(p => {
+    p.f = fotoDoProduto(p) || "";
+});
+
+/* =====================================
+   TOPO COM PRODUTOS QUE TÊM FOTO
+===================================== */
+
+const topoComFotos = [
+    "Grêmio I 2026/27 Jogador",
+    "Internacional I 2026/27",
+    "Palmeiras I 2026/27",
+    "Corinthians I 2026/27",
+    "Real Madrid I 2026/27",
+    "Barcelona I 2026/27",
+    "Liverpool III 2026/27",
+    "Arsenal I 2026/27"
+].map(n => data.find(p => p.n === n))
+ .filter(p => p && fotoDoProduto(p));
+
+if(Array.isArray(dest) && topoComFotos.length >= 3){
+    dest.length = 0;
+    topoComFotos.forEach(p => dest.push(p));
+    h = 0;
+    hero();
+}
+
+/* =====================================
+   TROCAR DESENHOS DO TOPO POR FOTOS
+===================================== */
+
+function trocarTopoPorFotos(){
+
+    if(!Array.isArray(dest) || !dest.length) return;
+
+    const nomeAtual = $("tag").textContent.trim();
+    const idx = dest.findIndex(p => p.n === nomeAtual);
+
+    if(idx < 0) return;
+
+    [
+        [".e", -1],
+        [".c", 0],
+        [".d", 1]
+    ].forEach(([sel, desl]) => {
+
+        const produto = dest[(idx + desl + dest.length) % dest.length];
+        const caixa = $("stage").querySelector(sel);
+
+        if(!caixa) return;
+
+        const foto = fotoDoProduto(produto);
+
+        if(!foto){
+            caixa.innerHTML = shirt(produto.k, produto.sg);
+            return;
+        }
+
+        const img = new Image();
+        img.className = "fotoHero";
+        img.alt = produto.n;
+        img.referrerPolicy = "no-referrer";
+
+        img.onload = () => {
+            caixa.replaceChildren(img);
+        };
+
+        img.onerror = () => {
+            caixa.innerHTML = shirt(produto.k, produto.sg);
+        };
+
+        img.src = foto;
+    });
+}
+
+/* =====================================
+   OBSERVADORES
+===================================== */
+
+new MutationObserver(() => trocarTopoPorFotos())
+    .observe($("stage"), { childList:true, subtree:true });
+
+new MutationObserver(() => trocarTopoPorFotos())
+    .observe($("tag"), { childList:true, subtree:true, characterData:true });
+
+/* =====================================
+   ATUALIZAÇÃO FINAL
+===================================== */
+
+setTimeout(() => {
+    data.forEach(p => {
+        p.f = fotoDoProduto(p) || "";
+    });
+
+    render();
+    trocarTopoPorFotos();
+}, 50);
+</script>
+<!-- =========================================
+     IDENTIDADE VISUAL ARQUIBANCADA FC
+========================================= -->
+
+<style>
+
+.logo-afc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-afc svg {
+    width: 55px;
+    height: 65px;
+}
+
+.logo-afc strong {
+    font-family: Impact, sans-serif;
+    font-size: 26px;
+    font-style: italic;
+}
+
+.logo-afc span {
+    color: #d4202c;
+}
+
+/* =========================================
+   PÁGINAS INSTITUCIONAIS
+========================================= */
+
+.pagina-institucional {
+    background: #f4f2ee;
+    min-height: 650px;
+    padding: 70px 6%;
+}
+
+.pagina-institucional[hidden] {
+    display: none !important;
+}
+
+.titulo-institucional {
+    font-family: Impact, sans-serif;
+    font-size: clamp(35px, 5vw, 65px);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.institucional-banner {
+    background: linear-gradient(
+        135deg,
+        #111111,
+        #361015
+    );
+
+    color: white;
+    padding: 65px 35px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+.institucional-banner h2 {
+    font-family: Impact, sans-serif;
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 20px;
+}
+
+.institucional-banner p {
+    line-height: 1.9;
+    max-width: 850px;
+    color: #dddddd;
+}
+
+.institucional-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.institucional-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #00000010;
+    transition: .3s;
+}
+
+.institucional-card:hover {
+    transform: translateY(-6px);
+}
+
+.institucional-card h3 {
+    color: #d4202c;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.institucional-card p {
+    line-height: 1.8;
+    color: #555555;
+}
+
+/* =========================================
+   FUNDADORES
+========================================= */
+
+.fundadores-titulo {
+    text-align: center;
+    font-family: Impact, sans-serif;
+    font-size: 42px;
+    margin: 65px 0 30px;
+    text-transform: uppercase;
+}
+
+.fundadores {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.fundador {
+    background: white;
+    border-radius: 18px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px #00000010;
+}
+
+.fundador-avatar {
+    width: 125px;
+    height: 125px;
+    background: linear-gradient(
+        135deg,
+        #111111,
+        #d4202c
+    );
+    color: white;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    font-weight: 900;
+}
+
+.fundador h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.fundador span {
+    color: #d4202c;
+    font-weight: 700;
+}
+
+.fundador p {
+    color: #666666;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   LOCALIZAÇÃO E GOOGLE MAPS
+========================================= */
+
+.localizacao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 30px;
+}
+
+.localizacao-info {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.localizacao-info h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.localizacao-info p {
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.mapa-loja {
+    width: 100%;
+    min-height: 450px;
+    border: none;
+    border-radius: 18px;
+}
+
+.btn-mapa {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #d4202c;
+    color: white;
+    padding: 17px 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-mapa:hover {
+    background: #111111;
+}
+
+/* =========================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+========================================= */
+
+.whatsapp-flutuante {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    box-shadow: 0 8px 25px #00000035;
+    cursor: pointer;
+    animation: pulsarWhats 2s infinite;
+}
+
+.whatsapp-flutuante svg {
+    width: 35px;
+    height: 35px;
+    fill: white;
+}
+
+.whatsapp-flutuante:hover {
+    background: #128c7e;
+    transform: scale(1.08);
+}
+
+@keyframes pulsarWhats {
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 #25d36650;
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px #25d36600;
+    }
+
+}
+
+.whatsapp-texto {
+    position: fixed;
+    right: 100px;
+    bottom: 38px;
+    background: #111111;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 998;
+}
+
+/* =========================================
+   RODAPÉ PROFISSIONAL
+========================================= */
+
+.rodape-afc {
+    background: #111111;
+    color: #dddddd;
+    padding: 60px 6% 25px;
+    display: block;
+}
+
+.rodape-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 35px;
+}
+
+.rodape-afc h3 {
+    color: white;
+    margin-bottom: 22px;
+    font-size: 20px;
+}
+
+.rodape-afc p {
+    color: #bbbbbb;
+    line-height: 1.9;
+    margin: 8px 0;
+}
+
+.rodape-afc a {
+    display: block;
+    color: #bbbbbb;
+    margin: 12px 0;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.rodape-afc a:hover {
+    color: #d4202c;
+}
+
+.rodape-afc .logo-afc {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.rodape-direitos {
+    text-align: center;
+    border-top: 1px solid #333333;
+    padding-top: 25px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+.rodape-slogan {
+    color: #d4202c !important;
+    font-weight: 800;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .localizacao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-institucional {
+        padding: 35px 5%;
+    }
+
+    .whatsapp-texto {
+        display: none;
+    }
+
+    .whatsapp-flutuante {
+        width: 55px;
+        height: 55px;
+        bottom: 18px;
+        right: 18px;
+    }
+
+    .logo-afc strong {
+        font-size: 20px;
+    }
+
+    .logo-afc svg {
+        width: 40px;
+        height: 48px;
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+/* =========================================
+   DADOS DA EMPRESA
+========================================= */
+
+const EMPRESA_AFC = {
+
+    nome: "Arquibancada FC",
+
+    fundacao: 2026,
+
+    email: "contato@arquibancadafc.example",
+
+    telefone: "(51) 00000-0000",
+
+    whatsapp: "",
+
+    endereco:
+        "Passo d’Areia, Zona Norte, Porto Alegre, RS",
+
+    horario:
+        "Segunda a sábado, das 9h às 19h",
+
+    slogan:
+        "Vista sua paixão. Viva o futebol.",
+
+    fundadores: [
+
+        {
+            nome: "Carolina Moreira",
+            iniciais: "CM",
+            cargo: "Fundadora e Diretora Executiva",
+            descricao:
+                "Responsável pela identidade da marca, inovação, experiência dos clientes e desenvolvimento comercial."
+        },
+
+        {
+            nome: "Gabriel Martins",
+            iniciais: "GM",
+            cargo: "Cofundador e Diretor Comercial",
+            descricao:
+                "Responsável pelas estratégias comerciais, relacionamento com fornecedores e expansão da marca."
+        }
+
+    ]
+
+};
+
+/* =========================================
+   LOGO ORIGINAL EM SVG
+========================================= */
+
+const logoAFC = `
+
+<div class="logo-afc">
+
+    <svg viewBox="0 0 100 115"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <path
+            d="M5 5 H95 V60 Q95 90 50 110 Q5 90 5 60 Z"
+            fill="#d4202c"
+            stroke="#111111"
+            stroke-width="3"
+        />
+
+        <path
+            d="M13 13 H87 V58 Q87 83 50 100 Q13 83 13 58 Z"
+            fill="#111111"
+            stroke="#ffffff"
+            stroke-width="2"
+        />
+
+        <circle
+            cx="50"
+            cy="39"
+            r="22"
+            fill="#ffffff"
+        />
+
+        <polygon
+            points="50,25 62,34 57,49 43,49 38,34"
+            fill="#111111"
+        />
+
+        <path
+            d="M50 25 V17
+               M62 34 L70 30
+               M57 49 L64 56
+               M43 49 L36 56
+               M38 34 L30 30"
+            stroke="#111111"
+            stroke-width="4"
+        />
+
+        <text
+            x="50"
+            y="84"
+            text-anchor="middle"
+            font-size="23"
+            font-family="Arial Black, Arial"
+            font-weight="900"
+            fill="#ffffff">
+
+            AFC
+
+        </text>
+
+    </svg>
+
+    <strong>
+
+        ARQUIBANCADA<span> FC.</span>
+
+    </strong>
+
+</div>
+
+`;
+
+/* =========================================
+   ALTERAÇÃO DA LOGO DO CABEÇALHO
+========================================= */
+
+const logoCabecalhoAFC =
+    document.querySelector("header .logo");
+
+if (logoCabecalhoAFC) {
+
+    logoCabecalhoAFC.innerHTML = logoAFC;
+
+}
+
+/* =========================================
+   ENDEREÇO DO GOOGLE MAPS
+========================================= */
+
+const enderecoMapsAFC =
+    encodeURIComponent(EMPRESA_AFC.endereco);
+
+const linkMapsAFC =
+    "https://www.google.com/maps/search/?api=1&query="
+    + enderecoMapsAFC;
+
+const mapaEmbedAFC =
+    "https://maps.google.com/maps?q="
+    + enderecoMapsAFC
+    + "&z=14&output=embed";
+
+/* =========================================
+   CRIAÇÃO DA PÁGINA SOBRE A EMPRESA
+========================================= */
+
+const sobreAFC = document.createElement("section");
+
+sobreAFC.id = "pagina-sobre-afc";
+
+sobreAFC.className = "pagina-institucional";
+
+sobreAFC.hidden = true;
+
+sobreAFC.innerHTML = `
+
+    <h1 class="titulo-institucional">
+
+        Sobre a empresa
+
+    </h1>
+
+    <div class="institucional-banner">
+
+        <h2>Mais que uma loja. Uma paixão.</h2>
+
+        <p>
+
+            A Arquibancada FC nasceu em 2026,
+            em Porto Alegre, Rio Grande do Sul,
+            da paixão pelo futebol e pela cultura
+            das arquibancadas.
+
+            Nossa proposta é conectar torcedores
+            aos seus clubes favoritos, proporcionando
+            uma experiência de compra moderna,
+            personalizada e inovadora.
+
+        </p>
+
+        <p style="margin-top:20px">
+
+            Acreditamos que vestir a camisa
+            de um clube é representar histórias,
+            conquistas, emoções e tradições
+            que passam de geração em geração.
+
+        </p>
+
+    </div>
+
+    <div class="institucional-grid">
+
+        <div class="institucional-card">
+
+            <h3>⚽ Nossa missão</h3>
+
+            <p>
+
+                Aproximar torcedores de seus times
+                favoritos através de produtos de
+                qualidade e uma experiência
+                diferenciada de compra.
+
+            </p>
+
+        </div>
+
+        <div class="institucional-card">
+
+            <h3>🏆 Nossa visão</h3>
+
+            <p>
+
+                Tornar-se uma referência no comércio
+                esportivo, unindo tecnologia,
+                inovação e paixão pelo futebol.
+
+            </p>
+
+        </div>
+
+        <div class="institucional-card">
+
+            <h3>❤️ Nossos valores</h3>
+
+            <p>
+
+                Respeito, transparência,
+                compromisso, inovação
+                e valorização de todos os torcedores.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <h2 class="fundadores-titulo">
+
+        Conheça nossos fundadores
+
+    </h2>
+
+    <div class="fundadores">
+
+        ${EMPRESA_AFC.fundadores.map(f => `
+
+            <div class="fundador">
+
+                <div class="fundador-avatar">
+
+                    ${f.iniciais}
+
+                </div>
+
+                <h3>${f.nome}</h3>
+
+                <span>${f.cargo}</span>
+
+                <p>${f.descricao}</p>
+
+            </div>
+
+        `).join("")}
+
+    </div>
+
+    <p style="
+        text-align:center;
+        color:#777;
+        margin-top:40px;
+        font-size:13px;
+    ">
+
+        Empresa e informações institucionais
+        fictícias para fins de demonstração.
+
+    </p>
+
+`;
+
+/* =========================================
+   CRIAÇÃO DA PÁGINA LOCALIZAÇÃO
+========================================= */
+
+const localizacaoAFC =
+    document.createElement("section");
+
+localizacaoAFC.id = "pagina-localizacao-afc";
+
+localizacaoAFC.className = "pagina-institucional";
+
+localizacaoAFC.hidden = true;
+
+localizacaoAFC.innerHTML = `
+
+    <h1 class="titulo-institucional">
+
+        Nossa localização
+
+    </h1>
+
+    <div class="localizacao-grid">
+
+        <div class="localizacao-info">
+
+            <h3>📍 Arquibancada FC</h3>
+
+            <p>
+
+                <strong>Endereço:</strong><br>
+
+                ${EMPRESA_AFC.endereco}
+
+            </p>
+
+            <p>
+
+                <strong>Horário de atendimento:</strong><br>
+
+                ${EMPRESA_AFC.horario}
+
+            </p>
+
+            <p>
+
+                <strong>Telefone:</strong><br>
+
+                ${EMPRESA_AFC.telefone}
+
+            </p>
+
+            <p>
+
+                <strong>E-mail:</strong><br>
+
+                ${EMPRESA_AFC.email}
+
+            </p>
+
+            <a
+                class="btn-mapa"
+                href="${linkMapsAFC}"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                📍 Abrir no Google Maps
+
+            </a>
+
+            <p style="font-size:13px;color:#777">
+
+                Localização ilustrativa do projeto.
+                Não representa uma loja física confirmada.
+
+            </p>
+
+        </div>
+
+        <iframe
+            class="mapa-loja"
+            src="${mapaEmbedAFC}"
+            loading="lazy"
+            title="Localização da Arquibancada FC"
+            allowfullscreen>
+
+        </iframe>
+
+    </div>
+
+`;
+
+/* =========================================
+   INSERIR PÁGINAS NO SITE
+========================================= */
+
+const rodapeOriginalAFC =
+    document.querySelector("footer");
+
+if (rodapeOriginalAFC) {
+
+    rodapeOriginalAFC.before(sobreAFC);
+
+    rodapeOriginalAFC.before(localizacaoAFC);
+
+} else {
+
+    document.body.append(sobreAFC);
+
+    document.body.append(localizacaoAFC);
+
+}
+
+/* =========================================
+   CONTROLE DAS ABAS
+========================================= */
+
+function mostrarPaginaAFC(pagina) {
+
+    const elementosLoja =
+        document.querySelectorAll(
+            "#hero, #catalogo, .beneficios, .banner2"
+        );
+
+    elementosLoja.forEach(elemento => {
+
+        elemento.style.display =
+
+            pagina === "loja"
+
+                ? ""
+
+                : "none";
+
+    });
+
+    sobreAFC.hidden = pagina !== "sobre";
+
+    localizacaoAFC.hidden =
+        pagina !== "localizacao";
+
+    document.querySelectorAll("nav button")
+        .forEach(botao => {
+
+            if (pagina !== "loja") {
+
+                botao.classList.remove("on");
+
+            }
+
+        });
+
+    if (pagina !== "loja") {
+
+        document.querySelector(
+            `[data-pagina-afc="${pagina}"]`
+        )?.classList.add("on");
+
+    }
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+window.mostrarPaginaAFC = mostrarPaginaAFC;
+
+/* =========================================
+   ADICIONAR ABAS AO MENU
+========================================= */
+
+const menuAFC = document.getElementById("nav");
+
+if (menuAFC) {
+
+    const botaoSobre = document.createElement("button");
+
+    botaoSobre.textContent = "Sobre a empresa";
+
+    botaoSobre.dataset.paginaAfc = "sobre";
+
+    botaoSobre.onclick = () => {
+
+        mostrarPaginaAFC("sobre");
+
+    };
+
+    const botaoLocalizacao =
+        document.createElement("button");
+
+    botaoLocalizacao.textContent = "Localização";
+
+    botaoLocalizacao.dataset.paginaAfc =
+        "localizacao";
+
+    botaoLocalizacao.onclick = () => {
+
+        mostrarPaginaAFC("localizacao");
+
+    };
+
+    menuAFC.append(botaoSobre, botaoLocalizacao);
+
+}
+
+/* =========================================
+   RETORNAR AO CATÁLOGO ORIGINAL
+========================================= */
+
+const escolherOriginalAFC = window.escolher;
+
+if (typeof escolherOriginalAFC === "function") {
+
+    window.escolher = function(categoria) {
+
+        mostrarPaginaAFC("loja");
+
+        escolherOriginalAFC(categoria);
+
+    };
+
+}
+
+const favoritosOriginalAFC = window.verFavs;
+
+if (typeof favoritosOriginalAFC === "function") {
+
+    window.verFavs = function() {
+
+        mostrarPaginaAFC("loja");
+
+        favoritosOriginalAFC();
+
+    };
+
+}
+
+/* =========================================
+   FUNCIONAMENTO DO WHATSAPP
+========================================= */
+
+function abrirWhatsAppAFC() {
+
+    const numero =
+        EMPRESA_AFC.whatsapp.replace(/\D/g, "");
+
+    if (!numero) {
+
+        alert(
+
+            "Olá! Seja bem-vindo à Arquibancada FC.\n\n" +
+
+            "Este site é demonstrativo.\n" +
+
+            "O número comercial ainda não foi cadastrado."
+
+        );
+
+        return;
+
+    }
+
+    const mensagem = encodeURIComponent(
+
+        "Olá! Conheci a Arquibancada FC pelo site " +
+
+        "e gostaria de saber mais sobre as camisas disponíveis."
+
+    );
+
+    window.open(
+
+        "https://wa.me/" + numero + "?text=" + mensagem,
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+}
+
+window.abrirWhatsAppAFC = abrirWhatsAppAFC;
+
+/* =========================================
+   CRIAÇÃO DO BOTÃO FLUTUANTE
+========================================= */
+
+const whatsAFC = document.createElement("button");
+
+whatsAFC.className = "whatsapp-flutuante";
+
+whatsAFC.setAttribute(
+    "aria-label",
+    "Atendimento pelo WhatsApp"
+);
+
+whatsAFC.onclick = abrirWhatsAppAFC;
+
+whatsAFC.innerHTML = `
+
+    <svg viewBox="0 0 32 32">
+
+        <path d="M16 3a13 13 0 0 0-11 20L3 30l7-2A13 13 0 1 0 16 3zm0 23a10 10 0 0 1-5-1l-4 1 1-4A10 10 0 1 1 16 26zm5-7c-.3-.2-2-1-2.4-1.1-.3-.1-.5-.2-.8.2l-1 1.1c-.2.2-.4.3-.8.1-2-.9-3.2-1.9-4.4-3.8-.3-.4 0-.6.2-.8l.7-.8c.1-.2.2-.4.1-.7l-1.1-2.6c-.3-.6-.6-.5-.9-.5h-.7c-.3 0-.7.1-1 .5-1.2 1.2-1.4 2.8-.6 4.5 1.4 3.5 4.3 6 7.8 7 1.5.5 2.9.1 3.7-.7.5-.5.8-1.5.7-1.8-.1-.3-.3-.4-.5-.6z"/>
+
+    </svg>
+
+`;
+
+document.body.append(whatsAFC);
+
+const textoWhatsAFC =
+    document.createElement("div");
+
+textoWhatsAFC.className = "whatsapp-texto";
+
+textoWhatsAFC.textContent = "Precisa de ajuda?";
+
+document.body.append(textoWhatsAFC);
+
+/* =========================================
+   CRIAÇÃO DO NOVO RODAPÉ
+========================================= */
+
+const rodapeAFC = document.createElement("footer");
+
+rodapeAFC.className = "rodape-afc";
+
+rodapeAFC.innerHTML = `
+
+    <div class="rodape-grid">
+
+        <div>
+
+            ${logoAFC}
+
+            <p>
+
+                A loja criada para quem
+                vive e respira futebol.
+
+            </p>
+
+            <p class="rodape-slogan">
+
+                ${EMPRESA_AFC.slogan}
+
+            </p>
+
+            <p>Desde 2026.</p>
+
+        </div>
+
+        <div>
+
+            <h3>Nossas coleções</h3>
+
+            <a onclick="escolher('Brasil')">
+
+                Times brasileiros
+
+            </a>
+
+            <a onclick="escolher('Europa')">
+
+                Times europeus
+
+            </a>
+
+            <a onclick="escolher('Seleções')">
+
+                Seleções
+
+            </a>
+
+            <a onclick="escolher('Feminino')">
+
+                Camisas femininas
+
+            </a>
+
+            <a onclick="escolher('Infantil')">
+
+                Camisas infantis
+
+            </a>
+
+            <a onclick="escolher('Jogador')">
+
+                Versão jogador
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <h3>Institucional</h3>
+
+            <a onclick="mostrarPaginaAFC('sobre')">
+
+                Sobre a empresa
+
+            </a>
+
+            <a onclick="mostrarPaginaAFC('sobre')">
+
+                Nossos fundadores
+
+            </a>
+
+            <a onclick="mostrarPaginaAFC('localizacao')">
+
+                Localização
+
+            </a>
+
+            <a onclick="abrirWhatsAppAFC()">
+
+                Atendimento ao cliente
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <h3>Fale conosco</h3>
+
+            <p>
+
+                ✉ ${EMPRESA_AFC.email}
+
+            </p>
+
+            <p>
+
+                ☎ ${EMPRESA_AFC.telefone}
+
+            </p>
+
+            <a onclick="abrirWhatsAppAFC()">
+
+                WhatsApp — Atendimento
+
+            </a>
+
+            <a
+                href="${linkMapsAFC}"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                📍 ${EMPRESA_AFC.endereco}
+
+            </a>
+
+            <p>
+
+                ${EMPRESA_AFC.horario}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="rodape-direitos">
+
+        <p>
+
+            © 2026 Arquibancada FC.
+            Todos os direitos reservados.
+
+        </p>
+
+        <p>
+
+            Desenvolvido por Carolina Moreira |
+            Projeto Front-End.
+
+        </p>
+
+        <p style="font-size:11px">
+
+            Site demonstrativo.
+            Dados comerciais fictícios.
+            Pagamentos simulados.
+
+        </p>
+
+    </div>
+
+`;
+
+if (rodapeOriginalAFC) {
+
+    rodapeOriginalAFC.replaceWith(rodapeAFC);
+
+} else {
+
+    document.body.append(rodapeAFC);
+
+}
+
+})();
+
+</script>
+
+
+<style>
+
+/* =========================================
+   PÁGINA NOSSA LOJA - ARQUIBANCADA FC
+========================================= */
+
+#pagina-nossa-loja {
+    background: #f4f2ee;
+    min-height: 700px;
+    padding: 60px 6%;
+    animation: entradaLoja .6s ease;
+}
+
+#pagina-nossa-loja[hidden] {
+    display: none !important;
+}
+
+@keyframes entradaLoja {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BANNER PRINCIPAL */
+
+.loja-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #111111,
+        #361014,
+        #8c101c
+    );
+
+    color: white;
+    padding: 80px 45px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+
+.loja-banner h1 {
+    font-family: Impact, Arial Black, sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.loja-banner h1 span {
+    color: #ff3545;
+}
+
+.loja-banner p {
+    color: #dddddd;
+    font-size: 17px;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.loja-banner-tag {
+    display: inline-block;
+    background: #ffffff20;
+    border: 1px solid #ffffff40;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* =========================================
+   CARDS DE INFORMAÇÕES
+========================================= */
+
+.loja-informacoes {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.loja-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px #0000000d;
+    border-bottom: 4px solid #d4202c;
+    transition: .3s;
+}
+
+.loja-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px #00000015;
+}
+
+.loja-card-icone {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.loja-card h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    color: #141414;
+}
+
+.loja-card p {
+    font-size: 15px;
+    color: #555555;
+    line-height: 1.9;
+}
+
+/* =========================================
+   HORÁRIOS DE FUNCIONAMENTO
+========================================= */
+
+.loja-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.loja-horarios td {
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.loja-horarios td:last-child {
+    text-align: right;
+    font-weight: 800;
+    color: #d4202c;
+}
+
+.loja-horarios tr:last-child td {
+    border-bottom: none;
+}
+
+/* INDICADOR DE FUNCIONAMENTO */
+
+.loja-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.loja-status.aberta {
+    color: #167b35;
+    background: #e4f7e9;
+}
+
+.loja-status.fechada {
+    color: #bc202b;
+    background: #ffe6e8;
+}
+
+.loja-status-bolinha {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulsarLoja 1.7s infinite;
+}
+
+@keyframes pulsarLoja {
+    50% {
+        opacity: .35;
+    }
+}
+
+/* =========================================
+   MAPA E LOCALIZAÇÃO
+========================================= */
+
+.loja-mapa-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px #0000000d;
+}
+
+.loja-mapa-container h2 {
+    font-family: Impact, sans-serif;
+    font-size: 38px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.loja-mapa-container p {
+    color: #666666;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.loja-mapa {
+    width: 100%;
+    height: 470px;
+    border: none;
+    border-radius: 14px;
+}
+
+/* =========================================
+   BOTÕES DE CONTATO
+========================================= */
+
+.loja-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.loja-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #141414;
+    color: white;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.loja-btn:hover {
+    background: #d4202c;
+    transform: translateY(-3px);
+}
+
+.loja-btn-maps {
+    background: #d4202c;
+}
+
+.loja-btn-whatsapp {
+    background: #25d366;
+}
+
+.loja-btn-whatsapp:hover {
+    background: #128c7e;
+}
+
+/* =========================================
+   BANNER FINAL
+========================================= */
+
+.loja-convite {
+    background: #141414;
+    color: white;
+    text-align: center;
+    padding: 60px 25px;
+    border-radius: 18px;
+    margin-top: 40px;
+}
+
+.loja-convite h2 {
+    font-family: Impact, sans-serif;
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.loja-convite p {
+    color: #cccccc;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.loja-demonstracao {
+    font-size: 12px;
+    text-align: center;
+    color: #777777;
+    margin-top: 25px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    #pagina-nossa-loja {
+        padding: 30px 5%;
+    }
+
+    .loja-banner {
+        padding: 45px 25px;
+    }
+
+    .loja-card {
+        padding: 25px;
+    }
+
+    .loja-mapa {
+        height: 330px;
+    }
+
+    .loja-mapa-container {
+        padding: 18px;
+    }
+
+    .loja-botoes {
+        flex-direction: column;
+    }
+
+    .loja-btn {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #pagina-nossa-loja,
+    .loja-status-bolinha {
+        animation: none;
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+/* =========================================
+   INFORMAÇÕES DA LOJA
+========================================= */
+
+const DADOS_LOJA_AFC = {
+
+    nome: "Arquibancada FC",
+
+    rua: "Avenida Assis Brasil",
+
+    numero: "2500",
+
+    bairro: "Passo d'Areia",
+
+    regiao: "Zona Norte",
+
+    cidade: "Porto Alegre",
+
+    estado: "RS",
+
+    pais: "Brasil",
+
+    telefone: "(51) 00000-0000",
+
+    email: "contato@arquibancadafc.example",
+
+    whatsapp: "",
+
+    horarios: {
+
+        segundaSexta: "09h às 19h",
+
+        sabado: "09h às 18h",
+
+        domingo: "10h às 16h",
+
+        feriados: "Sob consulta"
+
+    }
+
+};
+
+/* =========================================
+   EVITAR DUPLICAÇÃO DA PÁGINA
+========================================= */
+
+if (document.getElementById("pagina-nossa-loja")) {
+
+    return;
+
+}
+
+/* =========================================
+   ENDEREÇO COMPLETO
+========================================= */
+
+const enderecoCompleto =
+
+    DADOS_LOJA_AFC.rua + ", " +
+
+    DADOS_LOJA_AFC.numero + " - " +
+
+    DADOS_LOJA_AFC.bairro + ", " +
+
+    DADOS_LOJA_AFC.cidade + " - " +
+
+    DADOS_LOJA_AFC.estado + ", Brasil";
+
+/* =========================================
+   GOOGLE MAPS
+========================================= */
+
+const enderecoCodificado =
+
+    encodeURIComponent(enderecoCompleto);
+
+const linkGoogleMaps =
+
+    "https://www.google.com/maps/search/?api=1&query="
+
+    + enderecoCodificado;
+
+const linkMapaIntegrado =
+
+    "https://maps.google.com/maps?q="
+
+    + enderecoCodificado
+
+    + "&z=16&output=embed";
+
+/* =========================================
+   CRIAR PÁGINA NOSSA LOJA
+========================================= */
+
+const paginaLoja = document.createElement("section");
+
+paginaLoja.id = "pagina-nossa-loja";
+
+paginaLoja.hidden = true;
+
+paginaLoja.innerHTML = `
+
+    <div class="loja-banner">
+
+        <span class="loja-banner-tag">
+
+            📍 PORTO ALEGRE — ZONA NORTE
+
+        </span>
+
+        <h1>
+
+            Nossa <span>Loja.</span>
+
+        </h1>
+
+        <p>
+
+            Conheça o espaço da Arquibancada FC.
+
+            Um ponto de encontro para quem vive
+            o futebol, coleciona histórias e
+            carrega no peito a paixão pelo seu time.
+
+        </p>
+
+    </div>
+
+    <div class="loja-informacoes">
+
+        <!-- ENDEREÇO -->
+
+        <div class="loja-card">
+
+            <div class="loja-card-icone">
+
+                📍
+
+            </div>
+
+            <h2>Nosso endereço</h2>
+
+            <p>
+
+                <strong>Arquibancada FC</strong>
+
+            </p>
+
+            <p>
+
+                ${DADOS_LOJA_AFC.rua},
+                ${DADOS_LOJA_AFC.numero}
+
+            </p>
+
+            <p>
+
+                Bairro ${DADOS_LOJA_AFC.bairro}
+
+            </p>
+
+            <p>
+
+                Zona Norte — Porto Alegre
+
+            </p>
+
+            <p>
+
+                Rio Grande do Sul, Brasil
+
+            </p>
+
+            <div class="loja-botoes">
+
+                <a class="loja-btn loja-btn-maps"
+                   href="${linkGoogleMaps}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Como chegar
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- HORÁRIOS -->
+
+        <div class="loja-card">
+
+            <div class="loja-card-icone">
+
+                🕒
+
+            </div>
+
+            <h2>Horário de funcionamento</h2>
+
+            <table class="loja-horarios">
+
+                <tr>
+
+                    <td>Segunda a sexta</td>
+
+                    <td>09h às 19h</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Sábado</td>
+
+                    <td>09h às 18h</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Domingo</td>
+
+                    <td>10h às 16h</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Feriados</td>
+
+                    <td>Sob consulta</td>
+
+                </tr>
+
+            </table>
+
+            <div id="loja-status-afc"
+                 class="loja-status"
+                 role="status">
+
+                Consultando horário...
+
+            </div>
+
+        </div>
+
+        <!-- CONTATOS -->
+
+        <div class="loja-card">
+
+            <div class="loja-card-icone">
+
+                💬
+
+            </div>
+
+            <h2>Atendimento</h2>
+
+            <p>
+
+                Nossa equipe está preparada
+                para ajudar você a encontrar
+                a camisa do seu time.
+
+            </p>
+
+            <p style="margin-top:15px">
+
+                <strong>Telefone:</strong><br>
+
+                ${DADOS_LOJA_AFC.telefone}
+
+            </p>
+
+            <p>
+
+                <strong>E-mail:</strong><br>
+
+                ${DADOS_LOJA_AFC.email}
+
+            </p>
+
+            <div class="loja-botoes">
+
+                <button
+                    class="loja-btn loja-btn-whatsapp"
+                    onclick="contatoNossaLojaAFC()">
+
+                    💬 Fale pelo WhatsApp
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GOOGLE MAPS -->
+
+    <div class="loja-mapa-container">
+
+        <h2>Encontre nossa loja</h2>
+
+        <p>
+
+            Localização ilustrativa na Avenida Assis
+            Brasil, Zona Norte de Porto Alegre.
+
+        </p>
+
+        <iframe
+
+            class="loja-mapa"
+
+            src="${linkMapaIntegrado}"
+
+            loading="lazy"
+
+            title="Localização Arquibancada FC"
+
+            allowfullscreen>
+
+        </iframe>
+
+        <div class="loja-botoes">
+
+            <a
+                class="loja-btn loja-btn-maps"
+                href="${linkGoogleMaps}"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                📍 Abrir no Google Maps
+
+            </a>
+
+            <button
+                class="loja-btn"
+                onclick="copiarEnderecoAFC()">
+
+                📋 Copiar endereço
+
+            </button>
+
+            <button
+                class="loja-btn loja-btn-whatsapp"
+                onclick="contatoNossaLojaAFC()">
+
+                💬 Entrar em contato
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- BANNER FINAL -->
+
+    <div class="loja-convite">
+
+        <h2>Esperamos por você!</h2>
+
+        <p>
+
+            Vista as cores do seu time.
+            Carregue sua história.
+            Viva a experiência Arquibancada FC.
+
+        </p>
+
+        <button
+            class="loja-btn loja-btn-maps"
+            onclick="escolher('Todos')">
+
+            Conheça nossa coleção
+
+        </button>
+
+    </div>
+
+    <p class="loja-demonstracao">
+
+        Endereço, contatos e horários ilustrativos.
+        Projeto demonstrativo de desenvolvimento Front-End.
+        Não representa uma loja física confirmada.
+
+    </p>
+
+`;
+
+/* =========================================
+   INSERIR PÁGINA ANTES DO RODAPÉ
+========================================= */
+
+const footerLoja = document.querySelector("footer");
+
+if (footerLoja) {
+
+    footerLoja.before(paginaLoja);
+
+} else {
+
+    document.body.appendChild(paginaLoja);
+
+}
+
+/* =========================================
+   ADICIONAR ABA NOSSA LOJA AO MENU
+========================================= */
+
+const menuLoja = document.getElementById("nav");
+
+const botaoLoja = document.createElement("button");
+
+botaoLoja.id = "menu-nossa-loja";
+
+botaoLoja.textContent = " Nossa Loja";
+
+botaoLoja.onclick = function() {
+
+    mostrarNossaLojaAFC();
+
+};
+
+if (menuLoja) {
+
+    menuLoja.appendChild(botaoLoja);
+
+}
+
+/* =========================================
+   ABRIR PÁGINA NOSSA LOJA
+========================================= */
+
+window.mostrarNossaLojaAFC = function() {
+
+    document.querySelectorAll(
+
+        "#hero, #catalogo, .beneficios, .banner2"
+
+    ).forEach(elemento => {
+
+        elemento.style.display = "none";
+
+    });
+
+    document.querySelectorAll(
+
+        ".pagina-institucional"
+
+    ).forEach(elemento => {
+
+        elemento.hidden = true;
+
+    });
+
+    paginaLoja.hidden = false;
+
+    document.querySelectorAll("nav button")
+
+        .forEach(botao => {
+
+            botao.classList.remove("on");
+
+        });
+
+    botaoLoja.classList.add("on");
+
+    atualizarHorarioLojaAFC();
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+};
+
+/* =========================================
+   VOLTAR PARA AS OUTRAS ABAS
+========================================= */
+
+const escolherAnterior = window.escolher;
+
+if (typeof escolherAnterior === "function") {
+
+    window.escolher = function(categoria) {
+
+        paginaLoja.hidden = true;
+
+        botaoLoja.classList.remove("on");
+
+        document.querySelectorAll(
+
+            "#hero, #catalogo, .beneficios, .banner2"
+
+        ).forEach(elemento => {
+
+            elemento.style.display = "";
+
+        });
+
+        escolherAnterior(categoria);
+
+    };
+
+}
+
+const institucionalAnterior = window.mostrarPaginaAFC;
+
+if (typeof institucionalAnterior === "function") {
+
+    window.mostrarPaginaAFC = function(pagina) {
+
+        paginaLoja.hidden = true;
+
+        botaoLoja.classList.remove("on");
+
+        institucionalAnterior(pagina);
+
+    };
+
+}
+
+const favoritosAnterior = window.verFavs;
+
+if (typeof favoritosAnterior === "function") {
+
+    window.verFavs = function() {
+
+        paginaLoja.hidden = true;
+
+        botaoLoja.classList.remove("on");
+
+        favoritosAnterior();
+
+    };
+
+}
+
+/* Fecha Nossa Loja ao usar outro botão do menu */
+
+if (menuLoja) {
+
+    menuLoja.addEventListener("click", function(e) {
+
+        const botao = e.target.closest("button");
+
+        if (!botao || botao === botaoLoja) return;
+
+        paginaLoja.hidden = true;
+
+        botaoLoja.classList.remove("on");
+
+    });
+
+}
+
+/* =========================================
+   HORÁRIO AUTOMÁTICO DE FUNCIONAMENTO
+========================================= */
+
+function atualizarHorarioLojaAFC() {
+
+    const status = document.getElementById(
+
+        "loja-status-afc"
+
+    );
+
+    if (!status) return;
+
+    const agora = new Date();
+
+    const partes = new Intl.DateTimeFormat("en-US", {
+
+        timeZone: "America/Sao_Paulo",
+
+        weekday: "short",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        hourCycle: "h23"
+
+    }).formatToParts(agora);
+
+    const obter = tipo =>
+
+        partes.find(p => p.type === tipo)?.value;
+
+    const dia = obter("weekday");
+
+    const hora = Number(obter("hour"));
+
+    const minutos = Number(obter("minute"));
+
+    const horarioAtual = hora * 60 + minutos;
+
+    let abertura;
+
+    let fechamento;
+
+    if (dia === "Sun") {
+
+        abertura = 10 * 60;
+
+        fechamento = 16 * 60;
+
+    } else if (dia === "Sat") {
+
+        abertura = 9 * 60;
+
+        fechamento = 18 * 60;
+
+    } else {
+
+        abertura = 9 * 60;
+
+        fechamento = 19 * 60;
+
+    }
+
+    const aberta =
+
+        horarioAtual >= abertura &&
+
+        horarioAtual < fechamento;
+
+    status.className =
+
+        "loja-status " +
+
+        (aberta ? "aberta" : "fechada");
+
+    status.innerHTML = `
+
+        <span class="loja-status-bolinha"></span>
+
+        ${aberta
+
+            ? "Aberta agora — horário previsto"
+
+            : "Fechada agora — horário previsto"
+
+        }
+
+    `;
+
+}
+
+/* Atualiza o horário a cada 30 segundos */
+
+atualizarHorarioLojaAFC();
+
+setInterval(atualizarHorarioLojaAFC, 30000);
+
+/* =========================================
+   COPIAR ENDEREÇO
+========================================= */
+
+window.copiarEnderecoAFC = async function() {
+
+    try {
+
+        await navigator.clipboard.writeText(
+
+            enderecoCompleto
+
+        );
+
+        alert("Endereço copiado com sucesso!");
+
+    } catch {
+
+        prompt(
+
+            "Copie o endereço abaixo:",
+
+            enderecoCompleto
+
+        );
+
+    }
+
+};
+
+/* =========================================
+   CONTATO PELO WHATSAPP
+========================================= */
+
+window.contatoNossaLojaAFC = function() {
+
+    const numero = DADOS_LOJA_AFC.whatsapp
+
+        .replace(/\D/g, "");
+
+    if (!numero) {
+
+        if (typeof window.abrirWhatsAppAFC === "function") {
+
+            window.abrirWhatsAppAFC();
+
+            return;
+
+        }
+
+        alert(
+
+            "Bem-vindo à Arquibancada FC!\n\n" +
+
+            "Este é um projeto demonstrativo. " +
+
+            "O WhatsApp comercial ainda não foi cadastrado."
+
+        );
+
+        return;
+
+    }
+
+    const mensagem = encodeURIComponent(
+
+        "Olá! Gostaria de informações sobre " +
+
+        "a loja física da Arquibancada FC."
+
+    );
+
+    window.open(
+
+        "https://wa.me/" + numero + "?text=" + mensagem,
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+};
+
+/* =========================================
+   ADICIONAR LINK NO RODAPÉ
+========================================= */
+
+const colunaInstitucional =
+
+    Array.from(document.querySelectorAll("footer h3"))
+
+        .find(h => h.textContent.includes("Institucional"));
+
+if (colunaInstitucional) {
+
+    const linkLoja = document.createElement("a");
+
+    linkLoja.href = "#pagina-nossa-loja";
+
+    linkLoja.textContent = "Nossa loja e horários";
+
+    linkLoja.onclick = function(e) {
+
+        e.preventDefault();
+
+        mostrarNossaLojaAFC();
+
+    };
+
+    colunaInstitucional.parentElement.appendChild(linkLoja);
+
+}
+
+})();
+
+</script>
+
+<style>
+/* =========================================
+   CAMISAS COM FOTO REAL
+========================================= */
+
+.photo{
+    position: relative;
+    height: 300px;
+    padding: 0;
+    background: #f7f5f1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Esconde a ilustração feia */
+.photo .shirt{
+    display: none !important;
+}
+
+/* Foto real do produto */
+.photo .pf{
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 14px !important;
+    object-fit: contain !important;
+    background: #f7f5f1 !important;
+    mix-blend-mode: normal !important;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,.10));
+    transition: transform .25s ease;
+}
+
+/* Hover bonito */
+.card:hover .pf{
+    transform: scale(1.05);
+}
+
+/* Texto quando não houver foto */
+.photo.sem-foto::before{
+    content: "Foto real ainda não cadastrada";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 18px;
+    z-index: 2;
+    background:
+        linear-gradient(180deg,#f7f5f1,#ece7df);
+}
+
+/* Topo / hero */
+.stage .it{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stage .foto-hero{
+    width: 100%;
+    max-width: 360px;
+    height: 390px;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 24px rgba(0,0,0,.30));
+}
+
+.stage .it.e .foto-hero,
+.stage .it.d .foto-hero{
+    max-width: 290px;
+    height: 320px;
+    opacity: .95;
+}
+
+/* Em telas menores */
+@media (max-width: 800px){
+    .photo{
+        height: 240px;
+    }
+
+    .stage .foto-hero{
+        max-width: 280px;
+        height: 280px;
+    }
+
+    .stage .it.e .foto-hero,
+    .stage .it.d .foto-hero{
+        max-width: 220px;
+        height: 220px;
+    }
+}
+</style>
+
+<script>
+(() => {
+
+/* =========================================
+   BASE DE FOTOS REAIS
+   Você pode continuar aumentando depois.
+========================================= */
+
+const FOTOS_REAIS_AFC = {
+    /* BRASIL */
+    "Grêmio I 2026/27 Jogador":
+        "https://static.ativaesportes.com.br/public/ativaesportes/imagens/produtos/camiseta-new-balance-m-c-gremio-jogador-i-2026-mt831872-pcb-6a071b52dc90b.jpg",
+
+    "Internacional I 2026/27":
+        "https://static.lojadointer.com.br/produtos/camisa-internacional-i-2627-sn-torcedor-adidas-masculina/16/FBA-83G2-016/FBA-83G2-016_zoom1.jpg?ts=1782618547",
+
+    "Internacional I 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/9dd7a0127e2d4e46aa0d449422c9602b_9366/Camisa_I_SC_Internacional_26_Vermelho_KA5445_01_laydown.jpg",
+
+    "Palmeiras I 2026/27":
+        "https://images.puma.com/image/upload/f_auto,q_auto,w_2000,b_rgb:FAFAFA/global/787218/99/fnd/BRA/fmt/png",
+
+    "Corinthians I 2026/27":
+        "https://imgnike-a.akamaihd.net/1920x1920/10700051A16.jpg",
+
+    "Corinthians I 2026/27 Jogador":
+        "https://imgnike-a.akamaihd.net/1920x1920/10398551A4.jpg",
+
+    "Corinthians II 2026/27 Feminina":
+        "https://imgnike-a.akamaihd.net/1920x1920/098112IDA4.jpg",
+
+    "Cruzeiro I 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/83151def0dcf4f35b9bc09f6ae5a7597_9366/Camisa_I_Cruzeiro_26_Azul_KT0132_01_laydown.jpg",
+
+    "Cruzeiro II 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/868fee938f52468988e057d01190671a_9366/Camisa_II_Cruzeiro_26_Branco_KS0170_01_laydown.jpg",
+
+    "Flamengo II 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/49c977ceff0d41a28023173fd0107a8f_9366/Camisa_II_CR_Flamengo_26_Branco_JZ8882_01_laydown.jpg",
+
+    "Flamengo III 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/2c67c3ed204d4417a4224f77cca720a6_9366/Camisa_III_CR_Flamengo_26-27_Vermelho_JZ3144_01_laydown.jpg",
+
+    /* EUROPA */
+    "Real Madrid I 2026/27":
+        "https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/bdc2547033744d288d8fbbae405a8ab4_9366/Koszulka_podstawowa_Real_Madryt_26-27_Bialy_KC3989_01_laydown.jpg",
+
+    "Real Madrid I 2026/27 Jogador":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/befb1f8bee2446b0a9112e3c924296e6_9366/Camisa_I_Real_Madrid_26-27_Versao_do_Jogador_Branco_JZ7218_HM51.jpg",
+
+    "Real Madrid I 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/c548a2002b64469790374b51af279885_9366/Camisa_I_Real_Madrid_26-27_Branco_KC3989_21_model.jpg",
+
+    "Real Madrid II 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/fd14b6e822344f53bc3f6c5f2ff9f89f_9366/Camisa_II_Real_Madrid_26-27_Verde_KC3990_21_model.jpg",
+
+    "Real Madrid III 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/c1aa30570f5d401fb0b9da9d6af79c81_9366/Camisa_III_Real_Madrid_26-27_Rosa_KC3958_21_model.jpg",
+
+    "Barcelona I 2026/27":
+        "https://www.prodirectsport.us/cdn/shop/files/1053713_main.jpg?v=1782892083",
+
+    "Barcelona I 2026/27 Infantil":
+        "https://imgnike-a.akamaihd.net/1920x1920/110160NDA7.jpg",
+
+    "Manchester United III 2026/27":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/68337ff75b35441aa6d284c88f941ede_9366/Camisa_III_Manchester_United_26-27_Bege_KA6876_21_model.jpg",
+
+    "Liverpool II 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/065d1cfc81c04e2398bc3132e27d9868_9366/Camisa_II_Liverpool_FC_26-27_Branco_KB8298_21_model.jpg",
+
+    "Liverpool III 2026/27 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/4c8a1c04cd2443cfbadad96f96081301_9366/Camisa_III_Liverpool_FC_26-27_Preto_KB8287_21_model.jpg",
+
+    "Liverpool III 2026/27":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/9134448803f6442fa15f7be2cbde2908_9366/Camisa_III_Liverpool_FC_26-27_Preto_KA6855_21_model.jpg",
+
+    "Arsenal I 2026/27":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/e6528a9d23f348579a16aa05dba72d2b_9366/Camisa_I_Arsenal_FC_26-27_Vermelho_JZ3168_21_model.jpg",
+
+    "Bayern de Munique II 2026/27":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/51bd64b7e93246a4805fbff5f3cbfe10_9366/Camisa_II_Bayern_de_Munique_26-27_Branco_JZ3069_21_model.jpg",
+
+    "Roma II 2026/27":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/7214ed19dad041f0b8ec127e2236d2eb_9366/Camisa_II_AS_Roma_26-27_Branco_KV2833_21_model.jpg",
+
+    /* SELEÇÕES */
+    "Argentina I Copa 2026 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/2ac91f8ac51b40f48e8d2d1260c7ec1d_9366/Camisa_I_Selecao_Argentina_26_Branco_KA8125_21_model.jpg",
+
+    "Alemanha I Copa 2026 Feminina":
+        "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/55d6d19cfd744793a99f054c23c39de4_9366/Camisa_I_Alemanha_26_Branco_JZ4559_21_model.jpg"
+};
+
+/* junta com o objeto original do seu site */
+if (typeof FOTOS !== "undefined") {
+    Object.assign(FOTOS, FOTOS_REAIS_AFC);
+}
+
+/* =========================================
+   FUNÇÕES PARA ACHAR A MELHOR FOTO
+========================================= */
+
+function removerSufixos(nome){
+    return nome.replace(/ (Jogador|Feminina|Infantil)$/,"");
+}
+
+function nomeBaseClube(nome){
+    return removerSufixos(nome)
+        .replace(/ (I|II|III) (2026\/27|Copa 2026)$/,"");
+}
+
+function pegarFotoPorNome(nome){
+    if (!nome) return "";
+    if (typeof fotosSalvas === "object" && fotosSalvas[nome]) {
+        return fotosSalvas[nome];
+    }
+    if (typeof FOTOS !== "undefined" && FOTOS[nome]) {
+        return FOTOS[nome];
+    }
+    return "";
+}
+
+function melhorFoto(produto){
+    if (!produto) return "";
+
+    /* 1) foto exata */
+    let foto = pegarFotoPorNome(produto.n);
+    if (foto) return foto;
+
+    const base = removerSufixos(produto.n);
+
+    /* 2) mesma camisa em outra versão */
+    const tentativas = [
+        base,
+        base + " Jogador",
+        base + " Feminina",
+        base + " Infantil"
+    ];
+
+    for (const nome of tentativas){
+        foto = pegarFotoPorNome(nome);
+        if (foto) return foto;
+    }
+
+    /* 3) qualquer foto do mesmo clube */
+    const clube = nomeBaseClube(produto.n);
+    const relacionados = data.filter(p => nomeBaseClube(p.n) === clube);
+
+    for (const rel of relacionados){
+        foto = pegarFotoPorNome(rel.n);
+        if (foto) return foto;
+    }
+
+    return "";
+}
+
+/* aplica foto em todos os produtos */
+if (typeof data !== "undefined" && Array.isArray(data)) {
+    data.forEach(p => {
+        p.f = melhorFoto(p) || "";
+    });
+}
+
+/* =========================================
+   SOBRESCREVER RENDER DO CATÁLOGO
+========================================= */
+
+if (typeof render === "function") {
+
+    window.render = function(){
+
+        const q = norm($("q").value);
+        const r = $("region").value;
+        const t = $("type").value;
+        const g = $("gender").value;
+        const o = $("sort").value;
+
+        let l = data.map((p,i)=>({p,i})).filter(({p,i}) =>
+            norm(p.n+" "+p.r+" "+p.g+" "+p.t).includes(q) &&
+            (r==="Todos" || p.r===r) &&
+            (t==="Todos" || p.t===t) &&
+            (g==="Todos" || p.g===g) &&
+            (!apenasFavs || favs.includes(i))
+        );
+
+        if (o==="1") l.sort((a,b)=>a.p.p-b.p.p);
+        if (o==="2") l.sort((a,b)=>b.p.p-a.p.p);
+        if (o==="3") l.sort((a,b)=>a.p.n.localeCompare(b.p.n));
+
+        $("result").textContent = l.length + " produtos encontrados";
+        $("mais").hidden = l.length <= limite;
+
+        $("grid").innerHTML = l.slice(0, limite).map(({p,i},n) => {
+            const foto = melhorFoto(p);
+            const semFoto = !foto;
+
+            return `
+                <article class="card" style="animation-delay:${(n%24)*25}ms">
+                    <div class="photo ${semFoto ? "sem-foto" : ""}">
+                        ${foto ? `
+                            <img
+                                class="pf"
+                                src="${foto}"
+                                alt="Camisa ${p.n}"
+                                loading="lazy"
+                                referrerpolicy="no-referrer"
+                                onerror="this.closest('.photo').classList.add('sem-foto'); this.remove();"
+                            >
+                        ` : ``}
+
+                        <span class="badge ${p.novo ? "novo" : ""}">
+                            ${p.novo ? "Lançamento" : p.t}
+                        </span>
+
+                        <button
+                            class="fav ${favs.includes(i) ? "on" : ""}"
+                            onclick="favoritar(${i})"
+                            aria-label="Favoritar">
+                            ${favs.includes(i) ? "♥" : "♡"}
+                        </button>
+                    </div>
+
+                    <div class="info">
+                        <span class="muted">${p.r} • ${p.g} • ${p.t}</span>
+                        <h3>Camisa ${p.n}</h3>
+                        <p class="preco">${money(p.p)}</p>
+
+                        <select
+                            id="size${i}"
+                            aria-label="Tamanho"
+                            onchange="tam[${i}] = this.value">
+
+                            <option value="">Escolha o tamanho</option>
+
+                            ${(p.g==="Infantil"
+                                ? ["6","8","10","12","14"]
+                                : ["P","M","G","GG","XG"]
+                            ).map(s => `
+                                <option ${tam[i]===s ? "selected" : ""}>${s}</option>
+                            `).join("")}
+                        </select>
+
+                        ${editor ? `
+                            <button class="ed" onclick="trocarFoto(${i})">
+                                Inserir / trocar foto
+                            </button>
+                        ` : ""}
+
+                        <button class="comprar" onclick="add(${i})">
+                            Adicionar à sacola
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join("") || `
+            <p style="grid-column:1/-1;padding:40px;color:#777">
+                Nenhuma camisa encontrada. Tente outro filtro ou limpe a busca.
+            </p>
+        `;
+    };
+}
+
+/* =========================================
+   TOPO COM FOTOS REAIS
+========================================= */
+
+function produtosTopoComFoto(){
+    const nomes = [
+        "Grêmio I 2026/27 Jogador",
+        "Internacional I 2026/27",
+        "Palmeiras I 2026/27",
+        "Corinthians I 2026/27",
+        "Real Madrid I 2026/27",
+        "Barcelona I 2026/27",
+        "Liverpool III 2026/27",
+        "Arsenal I 2026/27"
+    ];
+
+    return nomes
+        .map(nome => data.find(p => p.n === nome))
+        .filter(Boolean)
+        .filter(p => melhorFoto(p));
+}
+
+function atualizarHeroComFotos(){
+    if (typeof dest === "undefined" || !Array.isArray(dest) || !dest.length) return;
+    if (!$("stage") || !$("tag")) return;
+
+    const atual = $("tag").textContent.trim();
+    const indiceAtual = dest.findIndex(p => p.n === atual);
+    if (indiceAtual < 0) return;
+
+    [
+        [".e",-1],
+        [".c",0],
+        [".d",1]
+    ].forEach(([seletor,desl]) => {
+        const produto = dest[(indiceAtual + desl + dest.length) % dest.length];
+        const caixa = $("stage").querySelector(seletor);
+        if (!caixa) return;
+
+        const foto = melhorFoto(produto);
+
+        if (!foto){
+            caixa.innerHTML = shirt(produto.k, produto.sg);
+            return;
+        }
+
+        const img = new Image();
+        img.className = "foto-hero";
+        img.alt = produto.n;
+        img.referrerPolicy = "no-referrer";
+        img.onload = () => caixa.replaceChildren(img);
+        img.onerror = () => {
+            caixa.innerHTML = "";
+            caixa.insertAdjacentHTML("beforeend", shirt(produto.k, produto.sg));
+        };
+        img.src = foto;
+    });
+}
+
+/* substitui o topo por produtos com foto */
+if (typeof dest !== "undefined" && Array.isArray(dest)) {
+    const novos = produtosTopoComFoto();
+    if (novos.length >= 3) {
+        dest.length = 0;
+        novos.forEach(p => dest.push(p));
+    }
+}
+
+/* dispara hero e atualização */
+setTimeout(() => {
+    if (typeof hero === "function") hero();
+    if (typeof render === "function") render();
+    atualizarHeroComFotos();
+}, 80);
+
+
+
+})();
+</script>
+
+
+<style>
+
+/* =========================================
+   CARROSSEL 3D PROFISSIONAL
+   ARQUIBANCADA FC
+========================================= */
+
+.hero {
+    overflow: hidden;
+    position: relative;
+}
+
+.palco {
+    position: relative;
+    height: 540px;
+    perspective: 1600px;
+}
+
+#stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .4s ease;
+}
+
+/* =========================================
+   POSIÇÃO DAS CAMISAS
+========================================= */
+
+.afc-slide {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+
+    width: 310px;
+    height: 390px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        transform .7s cubic-bezier(.22,1,.36,1),
+        opacity .7s ease,
+        filter .7s ease;
+
+    will-change: transform, opacity;
+}
+
+/* CAMISA CENTRAL */
+
+.afc-slide.centro {
+
+    transform:
+        translate(-50%, -50%)
+        translateZ(100px)
+        scale(1.12);
+
+    opacity: 1;
+    z-index: 5;
+}
+
+/* CAMISA ESQUERDA */
+
+.afc-slide.esquerda {
+
+    transform:
+        translate(-110%, -50%)
+        rotateY(28deg)
+        rotateZ(-8deg)
+        scale(.82);
+
+    opacity: .55;
+    z-index: 2;
+
+    filter: brightness(.8);
+}
+
+/* CAMISA DIREITA */
+
+.afc-slide.direita {
+
+    transform:
+        translate(10%, -50%)
+        rotateY(-28deg)
+        rotateZ(8deg)
+        scale(.82);
+
+    opacity: .55;
+    z-index: 2;
+
+    filter: brightness(.8);
+}
+
+/* CAMISAS FORA DO CARROSSEL */
+
+.afc-slide.oculta {
+
+    transform:
+        translate(-50%, -50%)
+        scale(.45);
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================
+   FOTOGRAFIAS REAIS
+========================================= */
+.afc-slide img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    mix-blend-mode: multiply;
+
+    filter: drop-shadow(0 25px 25px #0007);
+
+    pointer-events: none;
+
+    user-select: none;
+
+}
+
+/* =========================================
+   REMOVER FUNDO DOS ELEMENTOS
+========================================= */
+
+.afc-slide,
+.stage,
+.palco,
+.foto-hero,
+.fotoHero {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+}
+
+/* =========================================
+   FLUTUAÇÃO DA CAMISA CENTRAL
+========================================= */
+
+.afc-slide.centro img {
+
+    animation: flutuacaoAFC 4s ease-in-out infinite;
+
+}
+
+@keyframes flutuacaoAFC {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-12px);
+
+    }
+
+}
+
+/* FLUTUAÇÃO DA CAMISA CENTRAL */
+
+.afc-slide.centro img {
+    animation: flutuacaoAFC 4s ease-in-out infinite;
+}
+
+
+/* FLUTUAÇÃO DA CAMISA CENTRAL */
+
+.afc-slide.centro img {
+
+    animation: flutuacaoAFC 4s ease-in-out infinite;
+
+}
+
+@keyframes flutuacaoAFC {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-12px);
+
+    }
+
+}
+
+/* =========================================
+   SETAS DE NAVEGAÇÃO
+========================================= */
+
+.afc-seta {
+
+    position: absolute;
+    top: 46%;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3);
+
+    color: white;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    z-index: 15;
+
+    transform: translateY(-50%);
+
+    backdrop-filter: blur(10px);
+
+    transition: background .3s;
+}
+
+.afc-seta:hover {
+
+    background: #d4202c;
+
+}
+
+.afc-anterior {
+
+    left: 0;
+
+}
+
+.afc-proximo {
+
+    right: 0;
+
+}
+
+/* =========================================
+   INDICADORES INFERIORES
+========================================= */
+
+.afc-indicadores {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 9px;
+
+    z-index: 15;
+
+}
+
+.afc-indicador {
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 20px;
+
+    background: #ffffff50;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+}
+
+.afc-indicador.ativo {
+
+    width: 30px;
+
+    background: #d4202c;
+
+}
+
+/* NOME DA CAMISA */
+
+#tag {
+
+    bottom: 35px;
+
+    background: rgba(0,0,0,.55);
+
+    border: 1px solid #ffffff30;
+
+    padding: 13px 22px;
+
+    border-radius: 40px;
+
+    font-size: 14px;
+
+    max-width: 90%;
+
+    white-space: normal;
+
+    text-align: center;
+
+    backdrop-filter: blur(15px);
+
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media(max-width: 900px) {
+
+    .palco {
+
+        height: 420px;
+
+    }
+
+    #stage {
+
+        transform: none !important;
+
+    }
+
+    .afc-slide {
+
+        width: 220px;
+
+        height: 290px;
+
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .palco {
+
+        height: 330px;
+
+    }
+
+    .afc-slide {
+
+        width: 160px;
+
+        height: 220px;
+
+    }
+
+    .afc-seta {
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 22px;
+
+    }
+
+    #tag {
+
+        font-size: 11px;
+
+        padding: 9px 15px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    .afc-slide,
+    .afc-slide img {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+/* =========================================
+   CONFIGURAÇÃO DO NOVO CARROSSEL
+========================================= */
+
+const palcoAFC = document.querySelector(".palco");
+
+const stageAFC = document.getElementById("stage");
+
+const tagAFC = document.getElementById("tag");
+
+const heroAFC = document.getElementById("hero");
+
+if (!palcoAFC || !stageAFC || !tagAFC || !heroAFC) {
+
+    return;
+
+}
+
+if (typeof data === "undefined") {
+
+    return;
+
+}
+
+/* Evita criar o carrossel duas vezes */
+
+if (palcoAFC.dataset.carrosselNovo === "true") {
+
+    return;
+
+}
+
+palcoAFC.dataset.carrosselNovo = "true";
+
+/* =========================================
+   DESATIVAR CARROSSEL ANTIGO
+========================================= */
+
+window.hero = function() {};
+
+/*
+   A função antiga será desativada.
+   Também substitua a chamada do intervalo
+   original conforme explicado abaixo.
+*/
+
+/* =========================================
+   SELECIONAR CAMISAS COM FOTOS
+========================================= */
+
+const nomesCarrossel = [
+
+    "Grêmio I 2026/27 Jogador",
+
+    "Internacional I 2026/27",
+
+    "Palmeiras I 2026/27",
+
+    "Corinthians I 2026/27",
+
+    "Real Madrid I 2026/27",
+
+    "Barcelona I 2026/27",
+
+    "Arsenal I 2026/27",
+
+    "Liverpool III 2026/27"
+
+];
+
+const candidatos = nomesCarrossel
+
+    .map(nome => data.find(p => p.n === nome))
+
+    .filter(p => p && p.f);
+
+/* =========================================
+   VERIFICAR CARREGAMENTO DAS FOTOS
+========================================= */
+
+function verificarFoto(produto) {
+
+    return new Promise(resolve => {
+
+        const imagem = new Image();
+
+        let terminou = false;
+
+        const concluir = resultado => {
+
+            if (terminou) return;
+
+            terminou = true;
+
+            clearTimeout(limite);
+
+            resolve(resultado);
+
+        };
+
+        const limite = setTimeout(
+
+            () => concluir(null),
+
+            8000
+
+        );
+
+        imagem.referrerPolicy = "no-referrer";
+
+        imagem.onload = () => {
+
+            concluir({
+
+                produto,
+
+                imagem
+
+            });
+
+        };
+
+        imagem.onerror = () => concluir(null);
+
+        imagem.src = produto.f;
+
+    });
+
+}
+
+/* =========================================
+   INICIAR CARROSSEL
+========================================= */
+
+async function iniciarCarrosselAFC() {
+
+    const resultados = await Promise.all(
+
+        candidatos.map(verificarFoto)
+
+    );
+
+    const produtos = resultados.filter(Boolean);
+
+    if (produtos.length === 0) {
+
+        stageAFC.innerHTML = "";
+
+        tagAFC.textContent =
+
+            "Coleção Arquibancada FC";
+
+        return;
+
+    }
+
+    stageAFC.innerHTML = "";
+
+    let indice = 0;
+
+    let temporizador;
+
+    const slides = [];
+
+    const indicadores = [];
+
+    const movimentoReduzido = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+    ).matches;
+
+/* =========================================
+   CRIAR IMAGENS UMA ÚNICA VEZ
+========================================= */
+
+    produtos.forEach(({produto, imagem}) => {
+
+        const slide = document.createElement("div");
+
+        slide.className = "afc-slide oculta";
+
+        imagem.alt = "Camisa " + produto.n;
+
+        imagem.draggable = false;
+
+        slide.appendChild(imagem);
+
+        stageAFC.appendChild(slide);
+
+        slides.push(slide);
+
+    });
+
+/* =========================================
+   SETA ANTERIOR
+========================================= */
+
+    const anterior = document.createElement("button");
+
+    anterior.className = "afc-seta afc-anterior";
+
+    anterior.innerHTML = "&#10094;";
+
+    anterior.setAttribute(
+
+        "aria-label",
+
+        "Camisa anterior"
+
+    );
+
+    palcoAFC.appendChild(anterior);
+
+/* =========================================
+   SETA PRÓXIMA
+========================================= */
+
+    const proximo = document.createElement("button");
+
+    proximo.className = "afc-seta afc-proximo";
+
+    proximo.innerHTML = "&#10095;";
+
+    proximo.setAttribute(
+
+        "aria-label",
+
+        "Próxima camisa"
+
+    );
+
+    palcoAFC.appendChild(proximo);
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+    const caixaIndicadores =
+
+        document.createElement("div");
+
+    caixaIndicadores.className = "afc-indicadores";
+
+    palcoAFC.appendChild(caixaIndicadores);
+
+    produtos.forEach((item, i) => {
+
+        const botao = document.createElement("button");
+
+        botao.className = "afc-indicador";
+
+        botao.setAttribute(
+
+            "aria-label",
+
+            "Exibir " + item.produto.n
+
+        );
+
+        botao.onclick = () => {
+
+            indice = i;
+
+            atualizarCarrossel();
+
+            reiniciarTempo();
+
+        };
+
+        caixaIndicadores.appendChild(botao);
+
+        indicadores.push(botao);
+
+    });
+
+/* =========================================
+   ATUALIZAR POSIÇÕES SEM RECARREGAR FOTOS
+========================================= */
+
+    function atualizarCarrossel() {
+
+        const total = produtos.length;
+
+        const esquerda =
+
+            (indice - 1 + total) % total;
+
+        const direita =
+
+            (indice + 1) % total;
+
+        slides.forEach((slide, i) => {
+
+            slide.className = "afc-slide";
+
+            if (i === indice) {
+
+                slide.classList.add("centro");
+
+            } else if (i === esquerda) {
+
+                slide.classList.add("esquerda");
+
+            } else if (i === direita) {
+
+                slide.classList.add("direita");
+
+            } else {
+
+                slide.classList.add("oculta");
+
+            }
+
+        });
+
+        indicadores.forEach((botao, i) => {
+
+            botao.classList.toggle(
+
+                "ativo",
+
+                i === indice
+
+            );
+
+        });
+
+        const atual = produtos[indice].produto;
+
+        tagAFC.textContent = atual.n;
+
+        if (atual.k && atual.k[0]) {
+
+            heroAFC.style.setProperty(
+
+                "--glow",
+
+                atual.k[0] + "66"
+
+            );
+
+        }
+
+    }
+
+/* =========================================
+   NAVEGAÇÃO
+========================================= */
+
+    function avancar() {
+
+        indice = (indice + 1) % produtos.length;
+
+        atualizarCarrossel();
+
+    }
+
+    function voltar() {
+
+        indice =
+
+            (indice - 1 + produtos.length)
+
+            % produtos.length;
+
+        atualizarCarrossel();
+
+    }
+
+    anterior.onclick = () => {
+
+        voltar();
+
+        reiniciarTempo();
+
+    };
+
+    proximo.onclick = () => {
+
+        avancar();
+
+        reiniciarTempo();
+
+    };
+
+/* =========================================
+   TROCA AUTOMÁTICA
+========================================= */
+
+    function reiniciarTempo() {
+
+        clearInterval(temporizador);
+
+        if (
+
+            produtos.length > 1 &&
+
+            !movimentoReduzido &&
+
+            !palcoAFC.matches(":hover")
+
+        ) {
+
+            temporizador = setInterval(
+
+                avancar,
+
+                4500
+
+            );
+
+        }
+
+    }
+
+/* PAUSAR QUANDO O MOUSE ESTIVER NO CARROSSEL */
+
+    palcoAFC.addEventListener("mouseenter", () => {
+
+        clearInterval(temporizador);
+
+    });
+
+    palcoAFC.addEventListener("mouseleave", () => {
+
+        stageAFC.style.transform = "";
+
+        reiniciarTempo();
+
+    });
+
+/* =========================================
+   EFEITO 3D COM O MOUSE
+========================================= */
+
+    palcoAFC.addEventListener("mousemove", evento => {
+
+        if (movimentoReduzido) return;
+
+        if (window.innerWidth <= 900) return;
+
+        const area = palcoAFC.getBoundingClientRect();
+
+        const x =
+
+            (evento.clientX - area.left)
+
+            / area.width - .5;
+
+        const y =
+
+            (evento.clientY - area.top)
+
+            / area.height - .5;
+
+        stageAFC.style.transform = `
+
+            rotateY(${x * 12}deg)
+
+            rotateX(${-y * 8}deg)
+
+        `;
+
+    });
+
+/* =========================================
+   DESLIZAR COM O DEDO NO CELULAR
+========================================= */
+
+    let toqueInicial = 0;
+
+    palcoAFC.addEventListener("touchstart", evento => {
+
+        toqueInicial = evento.touches[0].clientX;
+
+    }, {passive: true});
+
+    palcoAFC.addEventListener("touchend", evento => {
+
+        const toqueFinal =
+
+            evento.changedTouches[0].clientX;
+
+        const distancia = toqueInicial - toqueFinal;
+
+        if (distancia > 50) {
+
+            avancar();
+
+        } else if (distancia < -50) {
+
+            voltar();
+
+        }
+
+        reiniciarTempo();
+
+    }, {passive: true});
+
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
+
+    if (produtos.length === 1) {
+
+        anterior.hidden = true;
+
+        proximo.hidden = true;
+
+    }
+
+    atualizarCarrossel();
+
+    reiniciarTempo();
+
+}
+
+iniciarCarrosselAFC();
+
+})();
+
+</script>
+
+
+</body>
+
+
+</html>
