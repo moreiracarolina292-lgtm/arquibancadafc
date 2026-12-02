@@ -3702,6 +3702,22 @@ if (logoCabecalhoAFC) {
 }
 
 /* =========================================
+   ENDEREÇO DO GOOGLE MAPS
+========================================= */
+
+const enderecoMapsAFC =
+    encodeURIComponent(EMPRESA_AFC.endereco);
+
+const linkMapsAFC =
+    "https://www.google.com/maps/search/?api=1&query="
+    + enderecoMapsAFC;
+
+const mapaEmbedAFC =
+    "https://maps.google.com/maps?q="
+    + enderecoMapsAFC
+    + "&z=14&output=embed";
+
+/* =========================================
    CRIAÇÃO DA PÁGINA SOBRE A EMPRESA
 ========================================= */
 
@@ -4761,7 +4777,29 @@ const enderecoCompleto =
     DADOS_LOJA_AFC.cidade + " - " +
 
     DADOS_LOJA_AFC.estado + ", Brasil";
-y
+
+/* =========================================
+   GOOGLE MAPS
+========================================= */
+
+const enderecoCodificado =
+
+    encodeURIComponent(enderecoCompleto);
+
+const linkGoogleMaps =
+
+    "https://www.google.com/maps/search/?api=1&query="
+
+    + enderecoCodificado;
+
+const linkMapaIntegrado =
+
+    "https://maps.google.com/maps?q="
+
+    + enderecoCodificado
+
+    + "&z=16&output=embed";
+
 /* =========================================
    CRIAR PÁGINA NOSSA LOJA
 ========================================= */
@@ -6840,3 +6878,4 @@ iniciarCarrosselAFC();
 
 
 </html>
+
